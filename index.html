@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CTUMP Hub" />
+  <meta name="apple-mobile-web-app-title" content="STUDENT HUB" />
   <meta name="theme-color" content="#0052cc" />
-  <title>CTUMP Student Hub - ĐRL, Học Tập & Lịch Trực</title>
+  <title>STUDENT HUB - ĐRL, Học Tập & Lịch Trực</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -420,6 +420,35 @@
       background: #fff;
       padding: 6px;
     }
+    .proof-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(15, 157, 88, 0.25);
+      cursor: pointer;
+    }
+    .proof-btn:active { opacity: 0.8; }
+    .proof-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      border: 1px dashed var(--border);
+      cursor: pointer;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body>
@@ -431,7 +460,7 @@
       <div class="brand-box">
         <div id="headerLogo" class="brand-logo" aria-label="Logo ứng dụng"></div>
         <div style="min-width:0;">
-          <h1 class="brand-title">CTUMP Student Hub</h1>
+          <h1 class="brand-title">STUDENT HUB</h1>
           <p id="headerSub" class="brand-sub">Tổng quan Điểm Rèn Luyện</p>
         </div>
       </div>
@@ -870,8 +899,32 @@
       var currentFormulaId = '10-30-60';
       var percentValues = ['', '', ''];
       var dataFilterSec = 'all';
+      var proofFilter = 'all';
       var showDutyDayCfg = false;
       var modalConfirmCb = null;
+
+      function normalizeProofUrl(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) return 'https://' + s;
+        return '';
+      }
+
+      function getProofSummary(semName) {
+        var acts = getActs(semName);
+        var needList = acts.filter(function (a) {
+          return !a.isDefault && (Number(a.score) || 0) > 0;
+        });
+        var withLink = needList.filter(function (a) { return !!(a.proofUrl && a.proofUrl.trim()); });
+        var allWithLink = acts.filter(function (a) { return !!(a.proofUrl && a.proofUrl.trim()); });
+        return {
+          needTotal: needList.length,
+          needHasLink: withLink.length,
+          needMissing: Math.max(0, needList.length - withLink.length),
+          allWithLink: allWithLink.length
+        };
+      }
 
       function loadState() {
         try {
@@ -1102,6 +1155,7 @@
         var res = calcDrlForSem(state.drl.currentSemester);
         var rank = getDrlRank(res.total);
         var acts = getActs();
+        var proofStat = getProofSummary(state.drl.currentSemester);
         var hasSub23 = acts.some(function (a) { return a.sectionId === '2' && a.subId === '2.3'; });
 
         var defs37 = createDefault37();
@@ -1115,7 +1169,7 @@
 
         var html = renderSemPillsHtml(true);
 
-        // Score Summary Card
+        // Score Summary Card + Quick Access to Minh Chứng
         html += '<div class="hero-banner stack-sm">' +
           '<div class="row-between">' +
             '<div><div style="font-size:11px;opacity:0.88;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;">Tổng Điểm Rèn Luyện • ' + esc(state.drl.currentSemester) + '</div>' +
@@ -1123,7 +1177,10 @@
             '<span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;font-size:12px;padding:5px 11px;">' + rank.label + '</span>' +
           '</div>' +
           '<div class="progress-track" style="background:rgba(255,255,255,0.24);"><div class="progress-fill" style="width:' + res.total + '%;background:#fff;"></div></div>' +
-          '<div class="row-between" style="font-size:11.5px;opacity:0.92;"><span>Đã ghi nhận ' + res.count + ' mục (điểm có sẵn: ' + presetScoreNow + 'đ)</span><span>Trần tối đa 100đ</span></div>' +
+          '<div class="row-between wrap" style="font-size:11.5px;opacity:0.95;gap:6px;">' +
+            '<span>Đã ghi nhận ' + res.count + ' mục (có sẵn: ' + presetScoreNow + 'đ)</span>' +
+            '<button type="button" class="btn btn-xs" style="background:rgba(255,255,255,0.22);color:#fff;" onclick="window.App.openProofModal()">📎 Kho minh chứng (' + proofStat.needHasLink + '/' + proofStat.needTotal + ')</button>' +
+          '</div>' +
         '</div>';
 
         // Legend note for "Có sẵn" items + 1-tap restore if any of the 7 preset items (37đ) is missing
@@ -1205,6 +1262,14 @@
                   var scVal = Number(a.score) || 0;
                   var scText = scVal > 0 ? ('+' + scVal + 'đ') : (scVal + 'đ');
                   var scCls = scVal >= 0 ? 'badge-green' : 'badge-red';
+                  var hasProof = !!(a.proofUrl && a.proofUrl.trim());
+                  var proofHtml = '';
+                  if (hasProof) {
+                    proofHtml = '<a class="proof-btn" href="' + esc(a.proofUrl) + '" target="_blank" rel="noopener noreferrer">🔗 Mở minh chứng</a>';
+                  } else if (!a.isDefault && scVal > 0) {
+                    proofHtml = '<button type="button" class="proof-add-btn" onclick="window.App.openQuickProofEdit(\'' + esc(a.id) + '\')">+ Gắn link Drive</button>';
+                  }
+
                   html += '<div class="act-item' + (a.isDefault ? ' is-preset' : '') + '">' +
                     '<div class="act-head">' +
                       '<div class="act-title">' + esc(a.name) + '</div>' +
@@ -1213,6 +1278,7 @@
                     '<div class="act-meta">' +
                       '<div class="act-note-wrap">' +
                         (a.isDefault ? '<span class="badge badge-preset">✦ Có sẵn</span>' : '') +
+                        proofHtml +
                         (a.note ? '<span class="act-note">' + esc(a.note) + '</span>' : '') +
                       '</div>' +
                       '<div class="act-actions">' +
@@ -1327,9 +1393,13 @@
               '<input id="inpActScore" class="input" type="number" step="1" placeholder="' + (sub.isDeduction ? '-5' : '5') + '" value="' + (editingAct ? esc(editingAct.score) : '') + '" />' +
             '</div>' +
             '<div>' +
-              '<label class="label">Ghi chú / Minh chứng</label>' +
-              '<input id="inpActNote" class="input" type="text" placeholder="Ngày tham gia, cấp..." value="' + esc(editingAct ? (editingAct.note || '') : '') + '" />' +
+              '<label class="label">Ghi chú (khi chưa kịp có link)</label>' +
+              '<input id="inpActNote" class="input" type="text" placeholder="Ngày tham gia, cấp, tên ảnh..." value="' + esc(editingAct ? (editingAct.note || '') : '') + '" />' +
             '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label class="label">📎 Link minh chứng Google Drive / Ảnh (không bắt buộc)</label>' +
+            '<input id="inpActProof" class="input" type="url" placeholder="https://drive.google.com/... (chưa có thì để trống)" value="' + esc(editingAct ? (editingAct.proofUrl || '') : '') + '" />' +
           '</div>' +
           '<button type="button" class="btn btn-primary btn-block" onclick="window.App.submitActForm()">' + (editingAct ? '💾 Lưu thay đổi' : '+ Thêm vào ' + esc(state.drl.currentSemester)) + '</button>' +
         '</div>';
@@ -1387,7 +1457,7 @@
           html += '<div class="card stack">' +
             '<div class="row-between">' +
               '<h2 class="section-title">Chọn tỷ lệ điểm học phần</h2>' +
-              '<span class="badge badge-brand">Thang CTUMP</span>' +
+              '<span class="badge badge-brand">Thang điểm chuẩn</span>' +
             '</div>' +
             '<div class="row wrap">' +
               PERCENT_FORMULAS.map(function (f) {
@@ -2172,12 +2242,79 @@
       // =======================================================================
       // 12. RENDER TAB 5: DỮ LIỆU & LOGO APP
       // =======================================================================
+      // 12. RENDER TAB 5: DỮ LIỆU, KHO MINH CHỨNG & LOGO APP
+      // =======================================================================
+      function buildProofListHtml(filterKey) {
+        var acts = getActs();
+        var list = acts.filter(function (a) {
+          var hasLink = !!(a.proofUrl && a.proofUrl.trim());
+          var isNeed = !a.isDefault && (Number(a.score) || 0) > 0;
+          if (filterKey === 'has') return hasLink;
+          if (filterKey === 'missing') return isNeed && !hasLink;
+          return isNeed || hasLink;
+        });
+
+        if (list.length === 0) {
+          if (filterKey === 'missing') {
+            return '<div class="card-soft muted">Tuyệt vời! Tất cả hoạt động trong kỳ này đều đã có link minh chứng (hoặc chưa có hoạt động ngoài mục Có sẵn).</div>';
+          }
+          if (filterKey === 'has') {
+            return '<div class="card-soft muted">Chưa có hoạt động nào được gắn link Drive. Bạn có thể bấm <strong>+ Gắn link Drive</strong> trên từng mục bất kỳ lúc nào.</div>';
+          }
+          return '<div class="card-soft muted">Chưa có hoạt động ĐRL nào ngoài các mục Có sẵn trong kỳ <strong>' + esc(state.drl.currentSemester) + '</strong>.</div>';
+        }
+
+        return list.map(function (a) {
+          var scVal = Number(a.score) || 0;
+          var scText = scVal > 0 ? ('+' + scVal + 'đ') : (scVal + 'đ');
+          var hasLink = !!(a.proofUrl && a.proofUrl.trim());
+          return '<div class="act-item">' +
+            '<div class="act-head">' +
+              '<div class="act-title"><span class="badge badge-brand" style="margin-right:5px;">Mục ' + esc(a.subId) + '</span>' + esc(a.name) + '</div>' +
+              '<span class="badge ' + (scVal >= 0 ? 'badge-green' : 'badge-red') + '">' + scText + '</span>' +
+            '</div>' +
+            (a.note ? '<div class="act-note">📝 Ghi chú: ' + esc(a.note) + '</div>' : '') +
+            '<div class="row-between wrap" style="gap:6px;margin-top:2px;">' +
+              (hasLink
+                ? '<div class="row wrap" style="gap:5px;">' +
+                    '<a class="proof-btn" href="' + esc(a.proofUrl) + '" target="_blank" rel="noopener noreferrer">🔗 Mở Google Drive</a>' +
+                    '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.copyProofById(\'' + esc(a.id) + '\')">📋 Copy link</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.openQuickProofEdit(\'' + esc(a.id) + '\')">✎ Sửa link</button>'
+                : '<span class="badge badge-amber">Chưa có link Drive</span>' +
+                  '<button type="button" class="btn btn-primary btn-xs" onclick="window.App.openQuickProofEdit(\'' + esc(a.id) + '\')">+ Gắn link Drive</button>') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
       function renderDataTab() {
         var el = document.getElementById('tab-data');
         var acts = getActs();
+        var proofStat = getProofSummary(state.drl.currentSemester);
         var filtered = dataFilterSec === 'all' ? acts : acts.filter(function (a) { return a.sectionId === dataFilterSec; });
 
-        var html = '<div class="card stack-sm">' +
+        var html = '';
+
+        // 1. KHO TRUY CẬP MINH CHỨNG (LINK DRIVE)
+        html += '<div class="card stack-sm">' +
+          '<div class="row-between">' +
+            '<div>' +
+              '<h2 class="section-title">📎 Kho Minh Chứng • ' + esc(state.drl.currentSemester) + '</h2>' +
+              '<div class="muted">Đã gắn link: <strong>' + proofStat.needHasLink + '/' + proofStat.needTotal + '</strong> hoạt động (chưa có link thì lưu tạm ở Ghi chú)</div>' +
+            '</div>' +
+            (proofStat.allWithLink > 0 ? '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.copyAllProofsText()">📋 Copy DS</button>' : '') +
+          '</div>' +
+          '<div class="row wrap" style="gap:6px;">' +
+            '<button type="button" class="btn btn-xs ' + (proofFilter === 'all' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'all\')">Tất cả (' + proofStat.needTotal + ')</button>' +
+            '<button type="button" class="btn btn-xs ' + (proofFilter === 'has' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'has\')">Đã có link (' + proofStat.allWithLink + ')</button>' +
+            '<button type="button" class="btn btn-xs ' + (proofFilter === 'missing' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'missing\')">Thiếu link (' + proofStat.needMissing + ')</button>' +
+          '</div>' +
+          '<div class="stack-sm">' + buildProofListHtml(proofFilter) + '</div>' +
+        '</div>';
+
+        // 2. QUẢN LÝ HỌC KỲ ĐRL
+        html += '<div class="card stack-sm">' +
           '<div class="row-between">' +
             '<h2 class="section-title">Quản lý Học kỳ ĐRL</h2>' +
             '<button type="button" class="btn btn-primary btn-xs" onclick="window.App.openAddDrlSemModal()">+ Thêm học kỳ</button>' +
@@ -2188,57 +2325,64 @@
           '</div>' +
         '</div>';
 
-        // Custom App Logo Card
+        // 3. TÙY CHỈNH LOGO APP
         html += '<div class="card stack-sm">' +
           '<h2 class="section-title">Tùy chỉnh Logo App</h2>' +
           '<div class="row">' +
-            '<div class="brand-logo" style="width:48px;height:48px;">' + (state.customLogo ? '<img src="' + esc(state.customLogo) + '" alt="Logo"/>' : DEFAULT_LOGO_SVG) + '</div>' +
-            '<div style="flex:1;" class="muted">Mặc định dùng logo CTUMP không chữ (hoặc tự nhận file <code>logo.png</code> trên GitHub). Bạn có thể chọn ảnh khác từ máy:</div>' +
-          '</div>' +
-          '<div class="row">' +
-            '<label class="btn btn-brand-soft btn-xs" style="cursor:pointer;">🖼️ Chọn ảnh logo<input type="file" accept="image/*" style="display:none;" onchange="window.App.uploadCustomLogo(this)" /></label>' +
-            (state.customLogo ? '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.resetCustomLogo()">Về logo mặc định</button>' : '') +
+            '<div class="brand-logo" style="width:48px;height:48px;border-radius:12px;">' +
+              (state.customLogo ? '<img src="' + esc(state.customLogo) + '" alt="Logo" />' : DEFAULT_LOGO_SVG) +
+            '</div>' +
+            '<div class="stack-sm" style="flex:1;min-width:0;">' +
+              '<div class="muted">Đổi biểu tượng hiển thị trên thanh tiêu đề & icon khi lưu ra màn hình chính.</div>' +
+              '<div class="row wrap" style="gap:6px;">' +
+                '<label class="btn btn-brand-soft btn-xs" style="cursor:pointer;">🖼️ Chọn ảnh logo<input type="file" accept="image/*" style="display:none;" onchange="window.App.uploadCustomLogo(this)" /></label>' +
+                (state.customLogo ? '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.resetCustomLogo()">Dùng mặc định</button>' : '') +
+              '</div>' +
+            '</div>' +
           '</div>' +
         '</div>';
 
-        // Backup & Restore JSON
+        // 4. SAO LƯU & KHÔI PHỤC DỮ LIỆU
         html += '<div class="card stack-sm">' +
-          '<h2 class="section-title">Sao lưu & Chuyển thiết bị (JSON)</h2>' +
-          '<div class="muted">Dữ liệu được lưu riêng trên máy này. Hãy xuất JSON trước khi đổi máy hoặc đổi tên miền web.</div>' +
-          '<div class="grid-3">' +
-            '<button type="button" class="btn btn-primary btn-xs" onclick="window.App.exportJsonFile()">📥 Tải JSON</button>' +
-            '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.copyJsonText()">📋 Copy JSON</button>' +
-            '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.openImportJsonModal()">📤 Nhập JSON</button>' +
+          '<h2 class="section-title">Sao lưu & Khôi phục dữ liệu (JSON)</h2>' +
+          '<div class="muted">Dữ liệu lưu cục bộ trên trình duyệt máy bạn. Hãy sao lưu định kỳ hoặc khi đổi điện thoại / đổi tên miền.</div>' +
+          '<div class="grid-2">' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="window.App.exportJson()">📥 Tải file JSON</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" onclick="window.App.copyJsonBackup()">📋 Copy mã JSON</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-red-soft btn-xs" style="align-self:flex-start;margin-top:4px;" onclick="window.App.confirmResetAll()">🗑️ Đặt lại toàn bộ dữ liệu gốc</button>' +
+          '<div class="grid-2">' +
+            '<label class="btn btn-brand-soft btn-sm" style="cursor:pointer;">📤 Nạp file JSON<input type="file" accept=".json,application/json" style="display:none;" onchange="window.App.importJsonFile(this)" /></label>' +
+            '<button type="button" class="btn btn-soft btn-sm" onclick="window.App.openPasteJsonModal()">📝 Dán mã JSON</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-red-soft btn-xs btn-block" onclick="window.App.confirmResetAll()">🗑️ Đặt lại toàn bộ dữ liệu về ban đầu</button>' +
         '</div>';
 
-        // Activity History Filter
+        // 5. NHẬT KÝ HOẠT ĐỘNG KỲ HIỆN TẠI
         html += '<div class="card stack-sm">' +
           '<div class="row-between">' +
-            '<h2 class="section-title">Lịch sử mục ĐRL (' + esc(state.drl.currentSemester) + ')</h2>' +
-            '<span class="badge badge-soft">' + filtered.length + ' mục</span>' +
-          '</div>' +
-          '<div class="row wrap">' +
-            '<button type="button" class="btn btn-xs ' + (dataFilterSec === 'all' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setDataFilter(\'all\')">Tất cả</button>' +
-            DRL_SCHEMA.map(function (s) {
-              return '<button type="button" class="btn btn-xs ' + (dataFilterSec === s.id ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setDataFilter(\'' + s.id + '\')">Mục ' + s.id + '</button>';
-            }).join('') +
+            '<h2 class="section-title">Tất cả mục ĐRL (' + filtered.length + ')</h2>' +
+            '<select class="select" style="width:auto;padding:5px 8px;font-size:12px;" onchange="window.App.setDataFilterSec(this.value)">' +
+              '<option value="all"' + (dataFilterSec === 'all' ? ' selected' : '') + '>Tất cả 5 mục</option>' +
+              DRL_SCHEMA.map(function (s) {
+                return '<option value="' + s.id + '"' + (dataFilterSec === s.id ? ' selected' : '') + '>Mục ' + s.id + '</option>';
+              }).join('') +
+            '</select>' +
           '</div>';
 
         if (filtered.length === 0) {
-          html += '<div class="muted">Không có mục nào trong bộ lọc này.</div>';
+          html += '<div class="muted">Chưa có mục nào trong bộ lọc này.</div>';
         } else {
           filtered.forEach(function (a) {
-            var sc = Number(a.score) || 0;
+            var scVal = Number(a.score) || 0;
             html += '<div class="act-item' + (a.isDefault ? ' is-preset' : '') + '">' +
               '<div class="act-head">' +
                 '<div class="act-title"><span class="badge badge-soft" style="margin-right:4px;">' + esc(a.subId) + '</span>' + esc(a.name) + '</div>' +
-                '<span class="badge ' + (sc >= 0 ? 'badge-green' : 'badge-red') + '">' + (sc > 0 ? '+' + sc : sc) + 'đ</span>' +
+                '<span class="badge ' + (scVal >= 0 ? 'badge-green' : 'badge-red') + '">' + (scVal > 0 ? '+' : '') + scVal + 'đ</span>' +
               '</div>' +
               '<div class="act-meta">' +
                 '<div class="act-note-wrap">' +
                   (a.isDefault ? '<span class="badge badge-preset">✦ Có sẵn</span>' : '') +
+                  (a.proofUrl ? '<a class="proof-btn" href="' + esc(a.proofUrl) + '" target="_blank" rel="noopener noreferrer">🔗 Minh chứng</a>' : '') +
                   (a.note ? '<span class="act-note">' + esc(a.note) + '</span>' : '') +
                 '</div>' +
                 '<div class="act-actions">' +
@@ -2255,34 +2399,33 @@
       }
 
       // =======================================================================
-      // 13. NAVIGATION & MASTER RENDER
+      // 13. NAVIGATION & GLOBAL RENDER
       // =======================================================================
       var TAB_SUBTITLES = {
         overview: 'Tổng quan Điểm Rèn Luyện',
-        input: 'Nhập hoạt động & Chấm điểm',
-        study: 'Tính điểm % & GPA hệ 4',
-        duty: 'Chia lịch trực & Xuất Sheet',
-        data: 'Học kỳ, Logo & Sao lưu'
+        input: 'Nhập điểm & Gắn minh chứng',
+        study: 'Tính điểm % & GPA Hệ 4',
+        duty: 'Chia lịch trực công bằng',
+        data: 'Kho minh chứng & Dữ liệu'
       };
 
       function switchTab(tabName) {
-        currentTab = tabName;
-        var tabs = ['overview', 'input', 'study', 'duty', 'data'];
-        tabs.forEach(function (t) {
+        currentTab = tabName || 'overview';
+        ['overview', 'input', 'study', 'duty', 'data'].forEach(function (t) {
           var sec = document.getElementById('tab-' + t);
-          if (sec) sec.classList.toggle('hidden', t !== tabName);
+          if (sec) sec.classList.toggle('hidden', t !== currentTab);
         });
-        var btns = document.querySelectorAll('.nav-btn');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tabName);
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-tab') === currentTab);
         }
-        var sub = document.getElementById('headerSub');
-        if (sub) sub.textContent = TAB_SUBTITLES[tabName] || '';
-        renderActiveTab();
-        window.scrollTo(0, 0);
+        var subEl = document.getElementById('headerSub');
+        if (subEl) subEl.textContent = TAB_SUBTITLES[currentTab] || 'STUDENT HUB';
+        renderCurrentTab();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
       }
 
-      function renderActiveTab() {
+      function renderCurrentTab() {
         renderHeaderSemSelect();
         if (currentTab === 'overview') renderOverview();
         else if (currentTab === 'input') renderInputTab();
@@ -2292,31 +2435,287 @@
       }
 
       // =======================================================================
-      // 14. PUBLIC INTERACTION HANDLERS (window.App)
+      // 14. MODALS & USER ACTIONS (EXPOSED ON window.App)
       // =======================================================================
+      function openProofModal() {
+        var proofStat = getProofSummary(state.drl.currentSemester);
+        var bodyHtml =
+          '<div class="stack-sm">' +
+            '<div class="row-between wrap" style="gap:6px;">' +
+              '<div class="muted">Đã có link: <strong>' + proofStat.needHasLink + '/' + proofStat.needTotal + '</strong> hoạt động</div>' +
+              (proofStat.allWithLink > 0 ? '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.copyAllProofsText()">📋 Copy DS link</button>' : '') +
+            '</div>' +
+            '<div class="row wrap" style="gap:6px;">' +
+              '<button type="button" class="btn btn-xs ' + (proofFilter === 'all' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'all\', true)">Tất cả (' + proofStat.needTotal + ')</button>' +
+              '<button type="button" class="btn btn-xs ' + (proofFilter === 'has' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'has\', true)">Đã có link (' + proofStat.allWithLink + ')</button>' +
+              '<button type="button" class="btn btn-xs ' + (proofFilter === 'missing' ? 'btn-primary' : 'btn-soft') + '" onclick="window.App.setProofFilter(\'missing\', true)">Thiếu link (' + proofStat.needMissing + ')</button>' +
+            '</div>' +
+            '<div class="stack-sm">' + buildProofListHtml(proofFilter) + '</div>' +
+          '</div>';
+
+        openModal({
+          title: '📎 Kho Minh Chứng • ' + state.drl.currentSemester,
+          bodyHtml: bodyHtml,
+          hideConfirm: true,
+          cancelText: 'Đóng'
+        });
+      }
+
+      function openQuickProofEdit(actId) {
+        var acts = getActs();
+        var act = acts.filter(function (a) { return a.id === actId; })[0];
+        if (!act) return;
+
+        openModal({
+          title: '📎 Link minh chứng (Google Drive)',
+          message: 'Mục ' + act.subId + ': ' + act.name,
+          bodyHtml:
+            '<div class="stack-sm">' +
+              '<div>' +
+                '<label class="label">Đường link Drive / Ảnh minh chứng</label>' +
+                '<input id="mProofUrl" class="input" type="url" placeholder="https://drive.google.com/..." value="' + esc(act.proofUrl || '') + '" />' +
+              '</div>' +
+              '<div>' +
+                '<label class="label">Ghi chú minh chứng (khi chưa kịp up Drive)</label>' +
+                '<input id="mProofNote" class="input" type="text" placeholder="VD: Ảnh chụp giấy chứng nhận trong máy..." value="' + esc(act.note || '') + '" />' +
+              '</div>' +
+              '<div class="muted" style="font-size:11.5px;">💡 Để trống ô link nếu muốn gỡ link khỏi mục này.</div>' +
+            '</div>',
+          confirmText: 'Lưu minh chứng',
+          onConfirm: function () {
+            var rawUrl = (document.getElementById('mProofUrl').value || '').trim();
+            var newNote = (document.getElementById('mProofNote').value || '').trim();
+            if (rawUrl) {
+              var clean = normalizeProofUrl(rawUrl);
+              if (!clean) {
+                showToast('Link chưa hợp lệ (phải có dạng https://... hoặc drive.google.com/...)', 'error');
+                return;
+              }
+              act.proofUrl = clean;
+            } else {
+              act.proofUrl = '';
+            }
+            act.note = newNote;
+            saveState();
+            closeModal();
+            renderCurrentTab();
+            showToast(act.proofUrl ? 'Đã lưu link minh chứng!' : 'Đã cập nhật ghi chú minh chứng!', 'success');
+          }
+        });
+      }
+
+      function openAddDrlSemModal() {
+        var suggested = suggestNextSemesterName();
+        openModal({
+          title: 'Thêm học kỳ ĐRL mới',
+          bodyHtml:
+            '<div class="stack-sm">' +
+              '<div>' +
+                '<label class="label">Tên học kỳ</label>' +
+                '<input id="mNewSemName" class="input" type="text" value="' + esc(suggested) + '" placeholder="VD: HK2 2026-2027" />' +
+              '</div>' +
+              '<label class="row" style="cursor:pointer;font-size:12.5px;">' +
+                '<input id="mNewSemPrefill" type="checkbox" checked />' +
+                '<span>Điền sẵn <strong>37đ có sẵn</strong> (7 mục không cần hoạt động)</span>' +
+              '</label>' +
+            '</div>',
+          confirmText: 'Tạo học kỳ',
+          onConfirm: function () {
+            var name = (document.getElementById('mNewSemName').value || '').trim();
+            var prefill = !!document.getElementById('mNewSemPrefill').checked;
+            if (!name) { showToast('Hãy nhập tên học kỳ!', 'error'); return; }
+            if (state.drl.semesters.indexOf(name) !== -1) { showToast('Học kỳ này đã tồn tại!', 'error'); return; }
+            state.drl.semesters.push(name);
+            state.drl.activities[name] = prefill ? createDefault37() : [];
+            state.drl.currentSemester = name;
+            saveState();
+            closeModal();
+            renderCurrentTab();
+            showToast('Đã tạo học kỳ ' + name, 'success');
+          }
+        });
+      }
+
+      function openCompareModal() {
+        var sems = state.drl.semesters;
+        var sum = 0;
+        var rowsHtml = sems.map(function (s, idx) {
+          var r = calcDrlForSem(s);
+          var rk = getDrlRank(r.total);
+          var pStat = getProofSummary(s);
+          sum += r.total;
+          var isCur = s === state.drl.currentSemester;
+          return '<div class="act-item" style="' + (isCur ? 'border-color:var(--brand);background:var(--brand-soft);' : '') + '">' +
+            '<div class="act-head">' +
+              '<div class="act-title"><strong>' + esc(s) + '</strong>' + (isCur ? ' <span class="badge badge-brand">Đang xem</span>' : '') + '</div>' +
+              '<div class="row" style="gap:5px;"><span class="badge ' + rk.cls + '">' + r.total + 'đ • ' + rk.label + '</span></div>' +
+            '</div>' +
+            '<div class="act-meta">' +
+              '<span class="act-note">M1:' + r.sections['1'].finalScore + ' • M2:' + r.sections['2'].finalScore + ' • M3:' + r.sections['3'].finalScore + ' • M4:' + r.sections['4'].finalScore + ' • M5:' + r.sections['5'].finalScore + ' • MC:' + pStat.needHasLink + '/' + pStat.needTotal + '</span>' +
+              '<div class="act-actions">' +
+                '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.selectDrlSemByIdx(' + idx + ');">Xem</button>' +
+                '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.renameDrlSemByIdx(' + idx + ')">Đổi tên</button>' +
+                (sems.length > 1 ? '<button type="button" class="btn btn-red-soft btn-xs" onclick="window.App.deleteDrlSemByIdx(' + idx + ')">Xóa</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var avg = sems.length ? (sum / sems.length).toFixed(1) : '0.0';
+        openModal({
+          title: '📊 Tổng hợp & So sánh các học kỳ ĐRL',
+          bodyHtml:
+            '<div class="stack-sm">' +
+              '<div class="card-soft row-between">' +
+                '<span>Điểm ĐRL trung bình (' + sems.length + ' học kỳ)</span>' +
+                '<strong style="font-size:16px;color:var(--brand);">' + avg + ' / 100đ</strong>' +
+              '</div>' +
+              rowsHtml +
+              '<button type="button" class="btn btn-primary btn-sm btn-block" onclick="window.App.openAddDrlSemModal()">+ Thêm học kỳ mới</button>' +
+            '</div>',
+          hideConfirm: true,
+          cancelText: 'Đóng'
+        });
+      }
+
+      function openMemberBusyModal(memberId) {
+        var m = state.duty.members.filter(function (x) { return x.id === memberId; })[0];
+        if (!m) return;
+        var daysCount = Math.min(7, Number(state.duty.daysCount) || 7);
+        var busy = m.busySlots || [];
+        var rows = [];
+        for (var d = 0; d < daysCount; d++) {
+          var cfg = state.duty.dayConfigs[d] || createDefaultDutyDayConfigs()[d];
+          var tuas = buildDayTuas(cfg);
+          if (tuas.length === 0) continue;
+          var btns = tuas.map(function (t) {
+            var key = d + '_' + t.tuaIndex;
+            var isBusy = busy.indexOf(key) !== -1;
+            return '<button type="button" class="btn btn-xs ' + (isBusy ? 'btn-red' : 'btn-soft') + '" onclick="window.App.toggleBusySlot(\'' + esc(m.id) + '\',\'' + key + '\',this)">Tua ' + t.tuaIndex + ' (' + esc(t.timeRange) + ')' + (isBusy ? ' • Bận' : '') + '</button>';
+          }).join('');
+          rows.push('<div class="card-soft stack-sm"><div style="font-weight:700;font-size:12.5px;">' + DAY_NAMES[d] + (getDateLabelForDay(d) ? ' (' + getDateLabelForDay(d) + ')' : '') + '</div><div class="row wrap">' + btns + '</div></div>');
+        }
+        openModal({
+          title: 'Đánh dấu ca bận — ' + m.name,
+          message: 'Chạm vào tua muốn báo bận (màu đỏ = né ca này khi chia lịch):',
+          bodyHtml: '<div class="stack-sm">' + (rows.join('') || '<div class="muted">Không có ca trực nào.</div>') + '</div>',
+          hideConfirm: true,
+          cancelText: 'Xong'
+        });
+      }
+
+      function openSwapMemberModal(dIdx, tIdx, sIdx) {
+        var dayItem = state.duty.schedule[dIdx];
+        if (!dayItem || !dayItem.tuas[tIdx]) return;
+        var t = dayItem.tuas[tIdx];
+        var curId = t.assignedIds[sIdx];
+        var body = '<div class="stack-sm">' + state.duty.members.map(function (m) {
+          var isCur = m.id === curId;
+          var slotKey = dayItem.dayIdx + '_' + t.tuaIndex;
+          var isBusy = (m.busySlots || []).indexOf(slotKey) !== -1;
+          return '<button type="button" class="btn btn-sm btn-block ' + (isCur ? 'btn-primary' : 'btn-soft') + '" style="justify-content:space-between;" onclick="window.App.assignSwapMember(' + dIdx + ',' + tIdx + ',' + sIdx + ',\'' + esc(m.id) + '\')">' +
+            '<span>' + esc(m.name) + (isCur ? ' (đang trực)' : '') + '</span>' +
+            (isBusy ? '<span class="badge badge-amber">Báo bận</span>' : '') +
+          '</button>';
+        }).join('') + '</div>';
+
+        openModal({
+          title: 'Đổi người trực — ' + dayItem.dayName + ' Tua ' + t.tuaIndex,
+          bodyHtml: body,
+          hideConfirm: true,
+          cancelText: 'Hủy'
+        });
+      }
+
+      // Expose public API for inline handlers
       window.App = {
         selectDrlSem: function (semName) {
-          if (state.drl.semesters.indexOf(semName) === -1) return;
-          state.drl.currentSemester = semName;
-          editingActId = null;
-          dupWarningText = '';
-          saveState();
-          renderActiveTab();
+          if (state.drl.semesters.indexOf(semName) !== -1) {
+            state.drl.currentSemester = semName;
+            editingActId = null;
+            saveState();
+            renderCurrentTab();
+          }
         },
-
-        toggleSec: function (secId) {
-          expandedSec[secId] = !expandedSec[secId];
-          renderOverview();
+        selectDrlSemByIdx: function (idx) {
+          var s = state.drl.semesters[idx];
+          if (s) {
+            state.drl.currentSemester = s;
+            editingActId = null;
+            saveState();
+            closeModal();
+            renderCurrentTab();
+          }
         },
-
-        jumpToInput: function (secId, subId) {
-          inputSecId = secId;
-          inputSubId = subId;
-          editingActId = null;
-          dupWarningText = '';
-          switchTab('input');
+        renameDrlSemByIdx: function (idx) {
+          var oldName = state.drl.semesters[idx];
+          if (!oldName) return;
+          openModal({
+            title: 'Đổi tên học kỳ',
+            bodyHtml: '<input id="mRenameSem" class="input" type="text" value="' + esc(oldName) + '" />',
+            confirmText: 'Lưu tên mới',
+            onConfirm: function () {
+              var nw = (document.getElementById('mRenameSem').value || '').trim();
+              if (!nw || nw === oldName) { closeModal(); return; }
+              if (state.drl.semesters.indexOf(nw) !== -1) { showToast('Tên học kỳ đã tồn tại!', 'error'); return; }
+              state.drl.semesters[idx] = nw;
+              state.drl.activities[nw] = state.drl.activities[oldName] || [];
+              delete state.drl.activities[oldName];
+              if (state.drl.currentSemester === oldName) state.drl.currentSemester = nw;
+              saveState();
+              closeModal();
+              renderCurrentTab();
+              showToast('Đã đổi tên học kỳ!', 'success');
+            }
+          });
         },
-
+        deleteDrlSemByIdx: function (idx) {
+          var target = state.drl.semesters[idx];
+          if (!target || state.drl.semesters.length <= 1) return;
+          openModal({
+            title: 'Xóa học kỳ ĐRL?',
+            message: 'Toàn bộ hoạt động trong "' + target + '" sẽ bị xóa vĩnh viễn.',
+            confirmText: 'Xóa học kỳ',
+            danger: true,
+            onConfirm: function () {
+              state.drl.semesters.splice(idx, 1);
+              delete state.drl.activities[target];
+              if (state.drl.currentSemester === target) state.drl.currentSemester = state.drl.semesters[0];
+              saveState();
+              closeModal();
+              renderCurrentTab();
+              showToast('Đã xóa học kỳ ' + target, 'success');
+            }
+          });
+        },
+        openAddDrlSemModal: openAddDrlSemModal,
+        openCompareModal: openCompareModal,
+        openProofModal: openProofModal,
+        openQuickProofEdit: openQuickProofEdit,
+        setProofFilter: function (f, reopenModal) {
+          proofFilter = f || 'all';
+          if (reopenModal) openProofModal();
+          else renderDataTab();
+        },
+        copyProofById: function (actId) {
+          var act = getActs().filter(function (a) { return a.id === actId; })[0];
+          if (!act || !act.proofUrl) return;
+          if (safeCopyText(act.proofUrl)) showToast('Đã copy link Google Drive!', 'success');
+          else showToast('Không thể copy tự động trên trình duyệt này.', 'error');
+        },
+        copyAllProofsText: function () {
+          var acts = getActs().filter(function (a) { return !!(a.proofUrl && a.proofUrl.trim()); });
+          if (acts.length === 0) { showToast('Chưa có link minh chứng nào để copy!', 'error'); return; }
+          var lines = ['📎 DANH SÁCH MINH CHỨNG ĐRL — ' + state.drl.currentSemester, '────────────────────'];
+          acts.forEach(function (a, i) {
+            var sc = Number(a.score) || 0;
+            lines.push((i + 1) + '. [Mục ' + a.subId + '] ' + a.name + ' (' + (sc > 0 ? '+' : '') + sc + 'đ)');
+            lines.push('   🔗 ' + a.proofUrl);
+            if (a.note) lines.push('   📝 ' + a.note);
+          });
+          if (safeCopyText(lines.join('\n'))) showToast('Đã copy danh sách ' + acts.length + ' link minh chứng!', 'success');
+          else showToast('Không thể copy tự động.', 'error');
+        },
         restore37: function () {
           var acts = getActs();
           var defs = createDefault37();
@@ -2330,117 +2729,25 @@
               added++;
             }
           });
-          saveState();
-          renderActiveTab();
-          showToast(added > 0 ? ('Đã khôi phục ' + added + ' mục có sẵn (đủ 37đ)!') : 'Kỳ này đã có đủ 37đ có sẵn rồi!', 'success');
+          if (added > 0) {
+            saveState();
+            renderCurrentTab();
+            showToast('Đã khôi phục ' + added + ' mục có sẵn (đủ 37đ)!', 'success');
+          } else {
+            showToast('Kỳ này đã có đủ 37đ điểm có sẵn!', 'success');
+          }
         },
-
-        openAddDrlSemModal: function () {
-          var suggested = suggestNextSemesterName();
-          openModal({
-            title: 'Thêm học kỳ ĐRL mới',
-            bodyHtml:
-              '<div><label class="label">Tên học kỳ</label><input id="inpNewSemName" class="input" type="text" value="' + esc(suggested) + '" placeholder="VD: HK2 2026-2027" /></div>' +
-              '<label class="row" style="cursor:pointer;font-size:12.5px;margin-top:4px;"><input id="chkFill37" type="checkbox" checked /> <span>Tự điền sẵn <strong>37đ điểm có sẵn</strong> (7 mục không cần HĐ)</span></label>',
-            confirmText: 'Tạo học kỳ',
-            onConfirm: function () {
-              var name = (document.getElementById('inpNewSemName').value || '').trim();
-              var fill = document.getElementById('chkFill37').checked;
-              if (!name) { showToast('Vui lòng nhập tên học kỳ!', 'error'); return; }
-              if (state.drl.semesters.indexOf(name) !== -1) { showToast('Tên học kỳ này đã tồn tại!', 'error'); return; }
-              state.drl.semesters.push(name);
-              state.drl.activities[name] = fill ? createDefault37() : [];
-              state.drl.currentSemester = name;
-              saveState();
-              closeModal();
-              renderActiveTab();
-              showToast('Đã tạo học kỳ ' + name + '!', 'success');
-            }
-          });
+        toggleSec: function (secId) {
+          expandedSec[secId] = !expandedSec[secId];
+          renderOverview();
         },
-
-        openCompareModal: function () {
-          var sems = state.drl.semesters;
-          var sum = 0;
-          var rows = sems.map(function (s) {
-            var r = calcDrlForSem(s);
-            var rk = getDrlRank(r.total);
-            sum += r.total;
-            var isCur = s === state.drl.currentSemester;
-            return '<div class="act-item" style="' + (isCur ? 'border-color:var(--brand);' : '') + '">' +
-              '<div class="act-head">' +
-                '<div><strong>' + esc(s) + '</strong> ' + (isCur ? '<span class="badge badge-brand">Đang xem</span>' : '') + '</div>' +
-                '<div class="row" style="gap:5px;"><strong style="color:var(--brand);">' + r.total + 'đ</strong><span class="badge ' + rk.cls + '">' + rk.label + '</span></div>' +
-              '</div>' +
-              '<div class="row wrap" style="gap:5px;">' +
-                '<button type="button" class="btn btn-brand-soft btn-xs" onclick="window.App.selectDrlSem(\'' + esc(s) + '\');window.App.closeModal();">Xem</button>' +
-                '<button type="button" class="btn btn-soft btn-xs" onclick="window.App.openRenameDrlSemModal(\'' + esc(s) + '\')">Đổi tên</button>' +
-                (sems.length > 1 ? '<button type="button" class="btn btn-red-soft btn-xs" onclick="window.App.deleteDrlSem(\'' + esc(s) + '\')">Xóa</button>' : '') +
-              '</div>' +
-            '</div>';
-          }).join('');
-
-          var avg = sems.length ? (sum / sems.length).toFixed(1) : '0.0';
-          openModal({
-            title: '📊 So sánh tất cả học kỳ ĐRL',
-            bodyHtml:
-              '<div class="card-soft row-between" style="background:var(--brand-soft);">' +
-                '<span>Điểm trung bình tích lũy (' + sems.length + ' kỳ)</span>' +
-                '<strong style="font-size:16px;color:var(--brand);">' + avg + ' / 100</strong>' +
-              '</div>' +
-              '<div class="stack-sm">' + rows + '</div>' +
-              '<button type="button" class="btn btn-primary btn-sm btn-block" onclick="window.App.openAddDrlSemModal()">+ Thêm học kỳ mới</button>',
-            hideConfirm: true,
-            cancelText: 'Đóng'
-          });
+        jumpToInput: function (secId, subId) {
+          inputSecId = secId;
+          inputSubId = subId;
+          editingActId = null;
+          dupWarningText = '';
+          switchTab('input');
         },
-
-        openRenameDrlSemModal: function (oldName) {
-          openModal({
-            title: 'Đổi tên học kỳ',
-            bodyHtml: '<div><label class="label">Tên học kỳ mới</label><input id="inpRenameSem" class="input" type="text" value="' + esc(oldName) + '" /></div>',
-            confirmText: 'Lưu tên mới',
-            onConfirm: function () {
-              var newName = (document.getElementById('inpRenameSem').value || '').trim();
-              if (!newName || newName === oldName) { closeModal(); return; }
-              if (state.drl.semesters.indexOf(newName) !== -1) { showToast('Tên học kỳ đã tồn tại!', 'error'); return; }
-              var idx = state.drl.semesters.indexOf(oldName);
-              if (idx !== -1) state.drl.semesters[idx] = newName;
-              state.drl.activities[newName] = state.drl.activities[oldName] || [];
-              delete state.drl.activities[oldName];
-              if (state.drl.currentSemester === oldName) state.drl.currentSemester = newName;
-              saveState();
-              closeModal();
-              renderActiveTab();
-              showToast('Đã đổi tên thành ' + newName, 'success');
-            }
-          });
-        },
-
-        deleteDrlSem: function (semName) {
-          if (state.drl.semesters.length <= 1) return;
-          openModal({
-            title: 'Xóa học kỳ ' + semName + '?',
-            message: 'Toàn bộ điểm ĐRL của học kỳ này sẽ bị xóa vĩnh viễn.',
-            confirmText: 'Xóa học kỳ',
-            danger: true,
-            onConfirm: function () {
-              state.drl.semesters = state.drl.semesters.filter(function (s) { return s !== semName; });
-              delete state.drl.activities[semName];
-              if (state.drl.currentSemester === semName) {
-                state.drl.currentSemester = state.drl.semesters[0];
-              }
-              saveState();
-              closeModal();
-              renderActiveTab();
-              showToast('Đã xóa học kỳ ' + semName, 'success');
-            }
-          });
-        },
-
-        closeModal: closeModal,
-
-        // TAB 2: INPUT ĐRL
         onInputSecChange: function (secId) {
           inputSecId = secId;
           var sec = getSecObj(secId);
@@ -2448,29 +2755,89 @@
           dupWarningText = '';
           renderInputTab();
         },
-
         onInputSubChange: function (subId) {
           inputSubId = subId;
           dupWarningText = '';
           renderInputTab();
         },
-
-        pickQuickChip: function (chipIdx) {
+        pickQuickChip: function (idx) {
           var sub = getSubObj(inputSecId, inputSubId);
-          var ch = (sub.chips || [])[chipIdx];
+          var ch = (sub.chips || [])[idx];
           if (!ch) return;
-          var acts = getActs();
-          var exists = acts.some(function (a) { return a.sectionId === inputSecId && a.subId === inputSubId && a.name === ch.name; });
-          dupWarningText = exists ? ('Mục "' + ch.name + '" đã có trong học kỳ này. Bạn vẫn có thể thêm nếu muốn.') : '';
-          renderInputTab();
-          var nEl = document.getElementById('inpActName');
-          var sEl = document.getElementById('inpActScore');
-          var ntEl = document.getElementById('inpActNote');
-          if (nEl) nEl.value = ch.name;
-          if (sEl) sEl.value = ch.score;
-          if (ntEl && !ntEl.value) ntEl.value = ch.isPreset ? 'Điểm có sẵn — không cần hoạt động' : '';
+          var nameEl = document.getElementById('inpActName');
+          var scoreEl = document.getElementById('inpActScore');
+          var noteEl = document.getElementById('inpActNote');
+          if (nameEl) nameEl.value = ch.name;
+          if (scoreEl) scoreEl.value = ch.score;
+          if (noteEl && ch.isPreset && !noteEl.value) {
+            noteEl.value = 'Điểm có sẵn — không cần hoạt động';
+          }
+          var exists = getActs().some(function (a) {
+            return a.sectionId === inputSecId && a.subId === inputSubId && a.name === ch.name && a.id !== editingActId;
+          });
+          dupWarningText = exists ? 'Mục "' + ch.name + '" đã có trong kỳ này — kiểm tra lại để tránh nhập trùng.' : '';
+          var warnBox = document.querySelector('#tab-input .chip-warn');
+          if (warnBox) {
+            warnBox.textContent = '⚠️ ' + dupWarningText;
+            warnBox.style.display = dupWarningText ? 'block' : 'none';
+          }
         },
+        submitActForm: function () {
+          var name = (document.getElementById('inpActName').value || '').trim();
+          var score = Number(document.getElementById('inpActScore').value);
+          var note = (document.getElementById('inpActNote').value || '').trim();
+          var rawProof = (document.getElementById('inpActProof').value || '').trim();
+          if (!name) { showToast('Vui lòng nhập tên hoạt động!', 'error'); return; }
+          if (isNaN(score) || score === 0) { showToast('Vui lòng nhập số điểm hợp lệ!', 'error'); return; }
 
+          var proofUrl = '';
+          if (rawProof) {
+            proofUrl = normalizeProofUrl(rawProof);
+            if (!proofUrl) {
+              showToast('Link minh chứng chưa đúng định dạng URL (chưa có link thì để trống, viết vào ô Ghi chú nhé!)', 'error');
+              return;
+            }
+          }
+
+          var sub = getSubObj(inputSecId, inputSubId);
+          if (sub.isDeduction && score > 0) score = -Math.abs(score);
+          if (!sub.isDeduction && score < 0) score = Math.abs(score);
+
+          var acts = getActs();
+          if (editingActId) {
+            var target = acts.filter(function (a) { return a.id === editingActId; })[0];
+            if (target) {
+              target.sectionId = inputSecId;
+              target.subId = inputSubId;
+              target.name = name;
+              target.score = score;
+              target.note = note;
+              target.proofUrl = proofUrl;
+            }
+            editingActId = null;
+            dupWarningText = '';
+            saveState();
+            showToast('Đã lưu thay đổi hoạt động!', 'success');
+            switchTab('overview');
+          } else {
+            acts.push({
+              id: makeId('act'),
+              sectionId: inputSecId,
+              subId: inputSubId,
+              name: name,
+              score: score,
+              note: note,
+              proofUrl: proofUrl,
+              isDefault: false
+            });
+            dupWarningText = '';
+            expandedSec[inputSecId] = true;
+            saveState();
+            showToast('Đã thêm "' + name + '"!', 'success');
+            renderInputTab();
+            renderHeaderSemSelect();
+          }
+        },
         startEditAct: function (actId) {
           var act = getActs().filter(function (a) { return a.id === actId; })[0];
           if (!act) return;
@@ -2480,240 +2847,184 @@
           dupWarningText = '';
           switchTab('input');
         },
-
         cancelEditAct: function () {
           editingActId = null;
           dupWarningText = '';
           renderInputTab();
         },
-
-        submitActForm: function () {
-          var name = (document.getElementById('inpActName').value || '').trim();
-          var rawScore = parseFloat(document.getElementById('inpActScore').value);
-          var note = (document.getElementById('inpActNote').value || '').trim();
-          if (!name) { showToast('Vui lòng nhập tên hoạt động!', 'error'); return; }
-          if (isNaN(rawScore) || rawScore === 0) { showToast('Vui lòng nhập số điểm hợp lệ!', 'error'); return; }
-
-          var sub = getSubObj(inputSecId, inputSubId);
-          var score = sub.isDeduction ? -Math.abs(rawScore) : Math.abs(rawScore);
-          var acts = getActs();
-
-          if (editingActId) {
-            var idx = -1;
-            for (var i = 0; i < acts.length; i++) {
-              if (acts[i].id === editingActId) { idx = i; break; }
-            }
-            if (idx !== -1) {
-              acts[idx].sectionId = inputSecId;
-              acts[idx].subId = inputSubId;
-              acts[idx].name = name;
-              acts[idx].score = score;
-              acts[idx].note = note;
-            }
-            editingActId = null;
-            saveState();
-            showToast('Đã cập nhật hoạt động!', 'success');
-            switchTab('overview');
-          } else {
-            var matchedPreset = (sub.chips || []).some(function (c) { return c.isPreset && c.name === name; });
-            acts.push({
-              id: makeId('act'),
-              sectionId: inputSecId,
-              subId: inputSubId,
-              name: name,
-              score: score,
-              note: note,
-              isDefault: matchedPreset
-            });
-            dupWarningText = '';
-            saveState();
-            expandedSec[inputSecId] = true;
-            renderInputTab();
-            showToast('Đã thêm "' + name + '" (' + (score > 0 ? '+' + score : score) + 'đ)!', 'success');
-          }
-        },
-
         deleteAct: function (actId) {
           var acts = getActs();
-          var target = acts.filter(function (a) { return a.id === actId; })[0];
-          if (!target) return;
+          var idx = -1;
+          for (var i = 0; i < acts.length; i++) {
+            if (acts[i].id === actId) { idx = i; break; }
+          }
+          if (idx === -1) return;
+          var actName = acts[idx].name;
           openModal({
-            title: 'Xóa mục này?',
-            message: '"' + target.name + '" (' + (target.score > 0 ? '+' + target.score : target.score) + 'đ) sẽ bị xóa khỏi kỳ ' + state.drl.currentSemester + '.',
+            title: 'Xóa mục ĐRL?',
+            message: 'Bạn muốn xóa "' + actName + '" khỏi ' + state.drl.currentSemester + '?',
             confirmText: 'Xóa',
             danger: true,
             onConfirm: function () {
-              state.drl.activities[state.drl.currentSemester] = getActs().filter(function (a) { return a.id !== actId; });
+              acts.splice(idx, 1);
               saveState();
               closeModal();
-              renderActiveTab();
-              showToast('Đã xóa mục khỏi kỳ!', 'success');
+              renderCurrentTab();
+              showToast('Đã xóa mục ĐRL!', 'success');
             }
           });
         },
 
-        // TAB 3: STUDY
-        setStudySubTab: function (sub) {
-          studySubTab = sub;
+        // --- TAB 3: STUDY (PERCENT & GPA) ---
+        setStudySubTab: function (t) {
+          studySubTab = t;
           renderStudyTab();
         },
-
-        setPercentFormula: function (fmId) {
-          currentFormulaId = fmId;
+        setPercentFormula: function (id) {
+          currentFormulaId = id;
           percentValues = ['', '', ''];
           renderStudyTab();
         },
-
         onPercentValChange: function (idx, val) {
           percentValues[idx] = val;
           renderStudyTab();
-          // Restore focus to input at idx
-          try {
-            var inputs = document.querySelectorAll('#tab-study input[type="number"]');
-            if (inputs[idx]) {
-              inputs[idx].focus();
-              var v = inputs[idx].value;
-              inputs[idx].value = '';
-              inputs[idx].value = v;
-            }
-          } catch (e) {}
+          // Giữ focus lại ô đang nhập
+          var inputs = document.querySelectorAll('#tab-study input[type="number"]');
+          if (inputs[idx]) {
+            inputs[idx].focus();
+            var len = String(inputs[idx].value).length;
+            try { inputs[idx].setSelectionRange(len, len); } catch (e) {}
+          }
         },
-
         clearPercentInputs: function () {
           percentValues = ['', '', ''];
           renderStudyTab();
         },
-
         addPercentToGpa: function (letter) {
-          var firstSem = state.gpa.semesters[0];
-          if (!firstSem) return;
-          window.App.openAddCourseModal(firstSem.id, letter);
-        },
-
-        openAddGpaSemModal: function () {
+          var sems = state.gpa.semesters;
           openModal({
-            title: 'Thêm học kỳ GPA',
-            bodyHtml: '<div><label class="label">Tên học kỳ</label><input id="inpGpaSemName" class="input" type="text" placeholder="VD: HK2 Năm 2" value="HK' + (state.gpa.semesters.length + 1) + '" /></div>',
-            confirmText: 'Thêm học kỳ',
-            onConfirm: function () {
-              var name = (document.getElementById('inpGpaSemName').value || '').trim();
-              if (!name) { showToast('Nhập tên học kỳ!', 'error'); return; }
-              state.gpa.semesters.push({ id: makeId('gsem'), name: name, courses: [] });
-              saveState();
-              closeModal();
-              renderStudyTab();
-              showToast('Đã thêm học kỳ ' + name, 'success');
-            }
-          });
-        },
-
-        deleteGpaSem: function (gsId) {
-          if (state.gpa.semesters.length <= 1) return;
-          openModal({
-            title: 'Xóa học kỳ GPA?',
-            message: 'Các học phần trong học kỳ này sẽ bị xóa.',
-            confirmText: 'Xóa',
-            danger: true,
-            onConfirm: function () {
-              state.gpa.semesters = state.gpa.semesters.filter(function (g) { return g.id !== gsId; });
-              saveState();
-              closeModal();
-              renderStudyTab();
-            }
-          });
-        },
-
-        openAddCourseModal: function (gsId, presetLetter) {
-          var semOpts = state.gpa.semesters.map(function (g) {
-            return '<option value="' + esc(g.id) + '"' + (g.id === gsId ? ' selected' : '') + '>' + esc(g.name) + '</option>';
-          }).join('');
-          openModal({
-            title: 'Thêm học phần vào GPA',
+            title: 'Lưu học phần vào GPA (Điểm ' + letter + ')',
             bodyHtml:
-              '<div><label class="label">Học kỳ</label><select id="inpCourseSem" class="select">' + semOpts + '</select></div>' +
-              '<div><label class="label">Tên học phần</label><input id="inpCourseName" class="input" type="text" placeholder="VD: Giải phẫu 1, Sinh lý..." /></div>' +
-              '<div class="grid-2">' +
-                '<div><label class="label">Số tín chỉ</label><input id="inpCourseCred" class="input" type="number" min="1" max="15" value="2" /></div>' +
-                '<div><label class="label">Điểm chữ</label><select id="inpCourseGrade" class="select">' +
-                  ['A', 'B', 'C', 'D', 'F'].map(function (lt) {
-                    return '<option value="' + lt + '"' + ((presetLetter || 'A') === lt ? ' selected' : '') + '>' + lt + ' (' + LETTER_TO_GPA[lt] + '.0)</option>';
-                  }).join('') +
+              '<div class="stack-sm">' +
+                '<div><label class="label">Chọn học kỳ GPA</label><select id="mGpaTargetSem" class="select">' +
+                  sems.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('') +
                 '</select></div>' +
+                '<div><label class="label">Tên học phần</label><input id="mGpaCourseName" class="input" type="text" placeholder="VD: Giải phẫu, Nội cơ sở..." /></div>' +
+                '<div><label class="label">Số tín chỉ</label><input id="mGpaCourseCred" class="input" type="number" min="1" max="15" value="2" /></div>' +
               '</div>',
-            confirmText: 'Thêm môn',
+            confirmText: 'Lưu môn học',
             onConfirm: function () {
-              var targetSemId = document.getElementById('inpCourseSem').value;
-              var name = (document.getElementById('inpCourseName').value || '').trim();
-              var cr = parseInt(document.getElementById('inpCourseCred').value, 10) || 0;
-              var grade = document.getElementById('inpCourseGrade').value || 'A';
-              if (!name || cr <= 0) { showToast('Nhập tên môn và số tín chỉ > 0!', 'error'); return; }
-              var sem = state.gpa.semesters.filter(function (g) { return g.id === targetSemId; })[0];
-              if (sem) {
-                sem.courses.push({ id: makeId('crs'), name: name, credits: cr, grade: grade, improveGrade: '' });
+              var semId = document.getElementById('mGpaTargetSem').value;
+              var cname = (document.getElementById('mGpaCourseName').value || '').trim();
+              var cred = Math.max(1, Number(document.getElementById('mGpaCourseCred').value) || 2);
+              if (!cname) { showToast('Hãy nhập tên học phần!', 'error'); return; }
+              var gs = state.gpa.semesters.filter(function (x) { return x.id === semId; })[0];
+              if (gs) {
+                gs.courses.push({ id: makeId('crs'), name: cname, credits: cred, grade: letter, improveGrade: '' });
                 saveState();
                 closeModal();
                 studySubTab = 'gpa';
                 renderStudyTab();
-                showToast('Đã thêm môn ' + name, 'success');
+                showToast('Đã lưu "' + cname + '" (' + letter + ') vào GPA!', 'success');
               }
             }
           });
         },
-
-        updateCourseGrade: function (gsId, cId, field, val) {
-          var sem = state.gpa.semesters.filter(function (g) { return g.id === gsId; })[0];
-          if (!sem) return;
-          var c = sem.courses.filter(function (x) { return x.id === cId; })[0];
-          if (c) {
-            c[field] = val;
-            saveState();
-            renderStudyTab();
-          }
-        },
-
-        deleteCourse: function (gsId, cId) {
-          var sem = state.gpa.semesters.filter(function (g) { return g.id === gsId; })[0];
-          if (!sem) return;
-          sem.courses = sem.courses.filter(function (x) { return x.id !== cId; });
-          saveState();
-          renderStudyTab();
-        },
-
         syncGpaToDrl: function (pts, name) {
           var acts = getActs();
-          // Xóa các mục học lực cũ trong 2.3 nếu có
+          // Thay thế mục học lực cũ ở 2.3 nếu có
           state.drl.activities[state.drl.currentSemester] = acts.filter(function (a) {
             return !(a.sectionId === '2' && a.subId === '2.3' && a.name.indexOf('Học lực ') === 0);
           });
           state.drl.activities[state.drl.currentSemester].push({
-            id: makeId('gpa'),
+            id: makeId('act'),
             sectionId: '2',
             subId: '2.3',
             name: name,
             score: pts,
-            note: 'Đồng bộ từ bảng tính GPA',
+            note: 'Chuyển từ tab Học tập (GPA)',
+            proofUrl: '',
             isDefault: false
           });
           saveState();
-          expandedSec['2'] = true;
-          showToast('Đã chuyển +' + pts + 'đ vào Mục 2.3 (' + state.drl.currentSemester + ')!', 'success');
-          switchTab('overview');
+          renderHeaderSemSelect();
+          showToast('Đã chấm +' + pts + 'đ vào Mục 2.3 (' + state.drl.currentSemester + ')!', 'success');
+        },
+        openAddGpaSemModal: function () {
+          openModal({
+            title: 'Thêm học kỳ tính GPA',
+            bodyHtml: '<input id="mNewGpaSem" class="input" type="text" placeholder="VD: HK2 Năm 2" value="HK' + (state.gpa.semesters.length + 1) + '" />',
+            confirmText: 'Thêm học kỳ',
+            onConfirm: function () {
+              var nm = (document.getElementById('mNewGpaSem').value || '').trim();
+              if (!nm) { showToast('Hãy nhập tên học kỳ!', 'error'); return; }
+              state.gpa.semesters.push({ id: makeId('gsem'), name: nm, courses: [] });
+              saveState();
+              closeModal();
+              renderStudyTab();
+            }
+          });
+        },
+        openAddCourseModal: function (semId) {
+          openModal({
+            title: 'Thêm học phần mới',
+            bodyHtml:
+              '<div class="stack-sm">' +
+                '<div><label class="label">Tên học phần</label><input id="mCName" class="input" type="text" placeholder="VD: Sinh lý học, Dược lý..." /></div>' +
+                '<div class="grid-2">' +
+                  '<div><label class="label">Số tín chỉ</label><input id="mCCred" class="input" type="number" min="1" max="15" value="2" /></div>' +
+                  '<div><label class="label">Điểm chữ</label><select id="mCGrade" class="select"><option value="A">A (4.0)</option><option value="B">B (3.0)</option><option value="C">C (2.0)</option><option value="D">D (1.0)</option><option value="F">F (0.0)</option></select></div>' +
+                '</div>' +
+              '</div>',
+            confirmText: 'Thêm môn',
+            onConfirm: function () {
+              var nm = (document.getElementById('mCName').value || '').trim();
+              var cr = Math.max(1, Number(document.getElementById('mCCred').value) || 2);
+              var gr = document.getElementById('mCGrade').value || 'A';
+              if (!nm) { showToast('Hãy nhập tên học phần!', 'error'); return; }
+              var gs = state.gpa.semesters.filter(function (x) { return x.id === semId; })[0];
+              if (gs) {
+                gs.courses.push({ id: makeId('crs'), name: nm, credits: cr, grade: gr, improveGrade: '' });
+                saveState();
+                closeModal();
+                renderStudyTab();
+              }
+            }
+          });
+        },
+        deleteGpaSem: function (semId) {
+          if (state.gpa.semesters.length <= 1) return;
+          state.gpa.semesters = state.gpa.semesters.filter(function (x) { return x.id !== semId; });
+          saveState();
+          renderStudyTab();
+        },
+        deleteCourse: function (semId, crsId) {
+          var gs = state.gpa.semesters.filter(function (x) { return x.id === semId; })[0];
+          if (!gs) return;
+          gs.courses = gs.courses.filter(function (c) { return c.id !== crsId; });
+          saveState();
+          renderStudyTab();
+        },
+        updateCourseGrade: function (semId, crsId, field, val) {
+          var gs = state.gpa.semesters.filter(function (x) { return x.id === semId; })[0];
+          if (!gs) return;
+          var c = gs.courses.filter(function (x) { return x.id === crsId; })[0];
+          if (!c) return;
+          c[field] = val;
+          saveState();
+          renderStudyTab();
         },
 
-        // TAB 4: DUTY
+        // --- TAB 4: DUTY SCHEDULER ---
         updateDutyField: function (field, val) {
           state.duty[field] = val;
           saveState();
-          if (field === 'daysCount' || field === 'startDate' || field === 'minShiftsPerWeek') {
-            renderDutyTab();
-          }
+          if (field === 'daysCount' || field === 'startDate' || field === 'minShiftsPerWeek') renderDutyTab();
         },
-
         toggleDutyDayCfg: function () {
           showDutyDayCfg = !showDutyDayCfg;
           renderDutyTab();
         },
-
         updateDayCfg: function (dayIdx, field, val) {
           var cfg = state.duty.dayConfigs[dayIdx];
           if (!cfg) return;
@@ -2725,187 +3036,120 @@
           saveState();
           renderDutyTab();
         },
-
         addDutyMembers: function () {
           var inp = document.getElementById('inpMemberName');
           if (!inp) return;
-          var parts = inp.value.split(/[,;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
-          if (parts.length === 0) { showToast('Nhập tên thành viên!', 'error'); return; }
-          parts.forEach(function (nm) {
+          var raw = (inp.value || '').trim();
+          if (!raw) return;
+          var names = raw.split(/[,;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+          names.forEach(function (nm) {
             state.duty.members.push({ id: makeId('mem'), name: nm, busySlots: [] });
           });
-          saveState();
-          renderDutyTab();
-          showToast('Đã thêm ' + parts.length + ' thành viên!', 'success');
-        },
-
-        removeDutyMember: function (mId) {
-          state.duty.members = state.duty.members.filter(function (m) { return m.id !== mId; });
-          (state.duty.schedule || []).forEach(function (d) {
-            (d.tuas || []).forEach(function (t) {
-              t.assignedIds = (t.assignedIds || []).filter(function (id) { return id !== mId; });
-            });
-          });
+          inp.value = '';
           saveState();
           renderDutyTab();
         },
-
-        openMemberBusyModal: function (mId) {
-          var m = state.duty.members.filter(function (x) { return x.id === mId; })[0];
+        removeDutyMember: function (mid) {
+          state.duty.members = state.duty.members.filter(function (m) { return m.id !== mid; });
+          saveState();
+          renderDutyTab();
+        },
+        openMemberBusyModal: openMemberBusyModal,
+        toggleBusySlot: function (mid, slotKey, btnEl) {
+          var m = state.duty.members.filter(function (x) { return x.id === mid; })[0];
           if (!m) return;
-          var busy = m.busySlots || [];
-          var maxDays = Math.min(7, Number(state.duty.daysCount) || 7);
-          var itemsHtml = '';
-          for (var d = 0; d < maxDays; d++) {
-            var tuas = buildDayTuas(state.duty.dayConfigs[d]);
-            if (tuas.length === 0) continue;
-            itemsHtml += '<div class="card-soft stack-sm"><strong style="font-size:12px;">' + DAY_NAMES[d] + (getDateLabelForDay(d) ? ' (' + getDateLabelForDay(d) + ')' : '') + '</strong><div class="row wrap">';
-            tuas.forEach(function (t) {
-              var key = d + '_' + t.tuaIndex;
-              var chk = busy.indexOf(key) !== -1;
-              itemsHtml += '<label class="member-chip' + (chk ? ' has-busy' : '') + '"><input type="checkbox" class="busy-chk" value="' + key + '"' + (chk ? ' checked' : '') + ' /> Tua ' + t.tuaIndex + ' (' + t.timeRange + ')</label>';
-            });
-            itemsHtml += '</div></div>';
-          }
-
-          openModal({
-            title: 'Ca bận của ' + m.name,
-            message: 'Tick vào những tua mà ' + m.name + ' KHÔNG trực được:',
-            bodyHtml: itemsHtml,
-            confirmText: 'Lưu ca bận',
-            onConfirm: function () {
-              var chks = document.querySelectorAll('#modalBody .busy-chk');
-              var selected = [];
-              for (var i = 0; i < chks.length; i++) {
-                if (chks[i].checked) selected.push(chks[i].value);
-              }
-              m.busySlots = selected;
-              saveState();
-              closeModal();
-              renderDutyTab();
-              showToast('Đã lưu ca bận của ' + m.name, 'success');
-            }
-          });
+          if (!m.busySlots) m.busySlots = [];
+          var idx = m.busySlots.indexOf(slotKey);
+          if (idx === -1) m.busySlots.push(slotKey);
+          else m.busySlots.splice(idx, 1);
+          saveState();
+          openMemberBusyModal(mid);
+          renderDutyTab();
         },
-
         generateDuty: generateFairDutySchedule,
-
         clearDutySchedule: function () {
           state.duty.schedule = [];
           saveState();
           renderDutyTab();
-          showToast('Đã xóa lịch trực hiện tại.');
         },
-
-        openSwapMemberModal: function (dIdx, tIdx, sIdx) {
+        openSwapMemberModal: openSwapMemberModal,
+        assignSwapMember: function (dIdx, tIdx, sIdx, newMid) {
           var dayItem = state.duty.schedule[dIdx];
-          if (!dayItem || !dayItem.tuas[tIdx]) return;
-          var tua = dayItem.tuas[tIdx];
-          var curId = tua.assignedIds[sIdx];
-          var slotKey = dayItem.dayIdx + '_' + tua.tuaIndex;
-
-          var opts = state.duty.members.map(function (m) {
-            var isBusy = (m.busySlots || []).indexOf(slotKey) !== -1;
-            var isCur = m.id === curId;
-            return '<button type="button" class="chip' + (isCur ? ' scored' : '') + '" onclick="window.App.confirmSwapMember(' + dIdx + ',' + tIdx + ',' + sIdx + ',\'' + esc(m.id) + '\')">' +
-              '<span>' + esc(m.name) + (isCur ? ' (đang trực)' : '') + '</span>' +
-              (isBusy ? '<span class="badge badge-amber">Báo bận</span>' : '<span class="badge badge-green">Rảnh</span>') +
-            '</button>';
-          }).join('');
-
-          openModal({
-            title: 'Đổi người trực — ' + dayItem.dayName + ' Tua ' + tua.tuaIndex,
-            bodyHtml: '<div class="stack-sm">' + opts + '</div>',
-            hideConfirm: true,
-            cancelText: 'Hủy'
-          });
+          if (dayItem && dayItem.tuas[tIdx]) {
+            dayItem.tuas[tIdx].assignedIds[sIdx] = newMid;
+            saveState();
+            closeModal();
+            renderDutyTab();
+            showToast('Đã đổi người trực!', 'success');
+          }
         },
-
-        confirmSwapMember: function (dIdx, tIdx, sIdx, newMemberId) {
-          var tua = state.duty.schedule[dIdx] && state.duty.schedule[dIdx].tuas[tIdx];
-          if (!tua) return;
-          tua.assignedIds[sIdx] = newMemberId;
-          saveState();
-          closeModal();
-          renderDutyTab();
-          showToast('Đã đổi người trực!', 'success');
-        },
-
         copyDutyZalo: function () {
-          var ok = safeCopyText(buildZaloDutyText());
-          showToast(ok ? 'Đã copy lịch trực chuẩn Zalo!' : 'Không copy được, hãy thử lại!', ok ? 'success' : 'error');
+          var txt = buildZaloDutyText();
+          if (safeCopyText(txt)) showToast('Đã copy lịch trực gửi Zalo!', 'success');
+          else showToast('Không thể copy tự động.', 'error');
         },
-
         openGoogleSheetModal: openGoogleSheetModal,
-
         copySheetAndOpenNew: function () {
           var bundle = buildHorizontalSheetBundle();
           safeCopyRichTable(bundle.html, bundle.tsv);
-          showToast('Đã copy bảng ngang có màu! Dán Ctrl+V vào ô A1 nhé!', 'success');
+          showToast('Đã copy bảng ngang có màu! Dán Ctrl+V vào ô A1 nhé.', 'success');
           try { window.open('https://sheets.new', '_blank', 'noopener'); } catch (e) {}
         },
-
         downloadColoredXls: function () {
-          try {
-            var bundle = buildHorizontalSheetBundle();
-            var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-              '<head><meta charset="UTF-8"/></head><body>' + bundle.html + '</body></html>';
-            var blob = new Blob(['\ufeff' + doc], { type: 'application/vnd.ms-excel;charset=utf-8' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'lich_truc_ngang_ctump.xls';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-            showToast('Đã tải file Excel (.xls) có đầy đủ màu!', 'success');
-          } catch (e) {
-            showToast('Không thể tải file trên trình duyệt này!', 'error');
-          }
+          var bundle = buildHorizontalSheetBundle();
+          var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"/></head><body>' + bundle.html + '</body></html>';
+          var blob = new Blob(['\uFEFF' + doc], { type: 'application/vnd.ms-excel;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'lich-truc-student-hub.xls';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Đã tải file Excel ngang có đủ màu!', 'success');
         },
-
         copyGasScript: function () {
-          var ok = safeCopyText(getGasScriptSource());
-          showToast(ok ? 'Đã copy mã Apps Script!' : 'Không thể copy mã!', ok ? 'success' : 'error');
+          if (safeCopyText(getGasScriptSource())) showToast('Đã copy mã Apps Script!', 'success');
+          else showToast('Không thể copy tự động.', 'error');
         },
-
         saveGasUrl: function () {
-          var el = document.getElementById('inpGasUrl');
-          if (!el) return;
-          var url = (el.value || '').trim();
-          state.duty.gasUrl = url;
+          var inp = document.getElementById('inpGasUrl');
+          if (!inp) return;
+          var val = (inp.value || '').trim();
+          state.duty.gasUrl = val;
           saveState();
           renderDutyTab();
           openGoogleSheetModal();
-          showToast(url ? 'Đã lưu link Apps Script 1 chạm!' : 'Đã xóa link Apps Script.', 'success');
+          showToast(val ? 'Đã lưu link Web App 1 chạm!' : 'Đã xóa link Web App.', 'success');
         },
-
         triggerOneTapSheet: triggerOneTapGoogleSheet,
 
-        // TAB 5: DATA & LOGO
-        setDataFilter: function (secId) {
+        // --- TAB 5: DATA & LOGO ---
+        setDataFilterSec: function (secId) {
           dataFilterSec = secId;
           renderDataTab();
         },
-
         uploadCustomLogo: function (inputEl) {
-          var file = inputEl.files && inputEl.files[0];
-          if (!file) return;
+          if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+          var file = inputEl.files[0];
           var reader = new FileReader();
           reader.onload = function (ev) {
             var img = new Image();
             img.onload = function () {
               try {
                 var c = document.createElement('canvas');
-                c.width = 192; c.height = 192;
+                c.width = 180; c.height = 180;
                 var ctx = c.getContext('2d');
-                ctx.drawImage(img, 0, 0, 192, 192);
-                state.customLogo = c.toDataURL('image/png', 0.9);
+                var sz = Math.min(img.width, img.height);
+                var sx = (img.width - sz) / 2;
+                var sy = (img.height - sz) / 2;
+                ctx.drawImage(img, sx, sy, sz, sz, 0, 0, 180, 180);
+                state.customLogo = c.toDataURL('image/png');
                 saveState();
                 applyLogo();
                 renderDataTab();
-                showToast('Đã cập nhật logo app!', 'success');
+                showToast('Đã cập nhật Logo App!', 'success');
               } catch (e) {
                 showToast('Không thể xử lý ảnh này!', 'error');
               }
@@ -2914,68 +3158,78 @@
           };
           reader.readAsDataURL(file);
         },
-
         resetCustomLogo: function () {
           state.customLogo = '';
           saveState();
           applyLogo();
           renderDataTab();
-          showToast('Đã khôi phục logo mặc định!', 'success');
+          showToast('Đã về logo mặc định!', 'success');
         },
-
-        exportJsonFile: function () {
+        exportJson: function () {
           try {
             var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
-            a.download = 'ctump_hub_backup.json';
+            a.download = 'student-hub-backup.json';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
             showToast('Đã tải file sao lưu JSON!', 'success');
           } catch (e) {
             showToast('Lỗi xuất file JSON!', 'error');
           }
         },
-
-        copyJsonText: function () {
-          var ok = safeCopyText(JSON.stringify(state));
-          showToast(ok ? 'Đã copy dữ liệu JSON!' : 'Không copy được!', ok ? 'success' : 'error');
+        copyJsonBackup: function () {
+          if (safeCopyText(JSON.stringify(state))) showToast('Đã copy toàn bộ dữ liệu JSON!', 'success');
+          else showToast('Không thể copy tự động.', 'error');
         },
-
-        openImportJsonModal: function () {
+        importJsonFile: function (inputEl) {
+          if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              if (!parsed || !parsed.drl || !Array.isArray(parsed.drl.semesters)) throw new Error('bad');
+              state = parsed;
+              saveState();
+              applyTheme();
+              applyLogo();
+              renderCurrentTab();
+              showToast('Đã khôi phục dữ liệu thành công!', 'success');
+            } catch (e) {
+              showToast('File JSON không hợp lệ!', 'error');
+            }
+          };
+          reader.readAsText(inputEl.files[0]);
+        },
+        openPasteJsonModal: function () {
           openModal({
-            title: 'Khôi phục dữ liệu từ JSON',
-            bodyHtml: '<div><label class="label">Dán nội dung JSON sao lưu vào đây</label><textarea id="inpImportJson" class="textarea" rows="6" placeholder=\'{"drl":...}\'></textarea></div>',
-            confirmText: 'Khôi phục ngay',
+            title: 'Dán mã sao lưu JSON',
+            bodyHtml: '<textarea id="mPasteJson" class="textarea" rows="6" placeholder="Dán toàn bộ đoạn mã JSON vào đây..."></textarea>',
+            confirmText: 'Khôi phục',
             onConfirm: function () {
               try {
-                var txt = (document.getElementById('inpImportJson').value || '').trim();
-                var parsed = JSON.parse(txt);
-                if (!parsed || !parsed.drl || !Array.isArray(parsed.drl.semesters)) {
-                  showToast('JSON không đúng định dạng CTUMP Hub!', 'error');
-                  return;
-                }
+                var parsed = JSON.parse((document.getElementById('mPasteJson').value || '').trim());
+                if (!parsed || !parsed.drl || !Array.isArray(parsed.drl.semesters)) throw new Error('bad');
                 state = parsed;
                 saveState();
                 applyTheme();
                 applyLogo();
                 closeModal();
-                renderActiveTab();
+                renderCurrentTab();
                 showToast('Đã khôi phục dữ liệu thành công!', 'success');
               } catch (e) {
-                showToast('Nội dung JSON bị lỗi cú pháp!', 'error');
+                showToast('Mã JSON không hợp lệ!', 'error');
               }
             }
           });
         },
-
         confirmResetAll: function () {
           openModal({
             title: 'Đặt lại toàn bộ dữ liệu?',
-            message: 'Tất cả học kỳ ĐRL, môn học GPA và lịch trực sẽ quay về mặc định ban đầu (1 kỳ sẵn 37đ).',
+            message: 'Mọi học kỳ ĐRL, minh chứng, điểm GPA và lịch trực sẽ trở về trống ban đầu (chỉ giữ 37đ có sẵn cho HK1).',
             confirmText: 'Đặt lại ngay',
             danger: true,
             onConfirm: function () {
@@ -2985,34 +3239,37 @@
               applyLogo();
               closeModal();
               switchTab('overview');
-              showToast('Đã đặt lại dữ liệu gốc (37đ)!', 'success');
+              showToast('Đã đặt lại dữ liệu về ban đầu!', 'success');
             }
           });
         }
       };
 
       // =======================================================================
-      // 15. INITIALIZATION & GLOBAL EVENT LISTENERS
+      // 15. BOOTSTRAP ON WINDOW LOAD
       // =======================================================================
-      function initApp() {
+      window.onerror = function (msg) {
+        showError(msg);
+      };
+
+      window.onload = function () {
         try {
           loadState();
           applyTheme();
           applyLogo();
 
-          // Header events
           var semSel = document.getElementById('headerSemSelect');
           if (semSel) {
             semSel.addEventListener('change', function () {
               window.App.selectDrlSem(this.value);
             });
           }
+
           var addSemBtn = document.getElementById('btnHeaderAddSem');
           if (addSemBtn) {
-            addSemBtn.addEventListener('click', function () {
-              window.App.openAddDrlSemModal();
-            });
+            addSemBtn.addEventListener('click', openAddDrlSemModal);
           }
+
           var themeBtn = document.getElementById('btnThemeToggle');
           if (themeBtn) {
             themeBtn.addEventListener('click', function () {
@@ -3022,7 +3279,6 @@
             });
           }
 
-          // Bottom navigation
           var navBtns = document.querySelectorAll('.nav-btn');
           for (var i = 0; i < navBtns.length; i++) {
             navBtns[i].addEventListener('click', function () {
@@ -3030,39 +3286,30 @@
             });
           }
 
-          // Modal events
-          var mClose = document.getElementById('modalCloseBtn');
-          var mCancel = document.getElementById('modalCancelBtn');
-          var mConfirm = document.getElementById('modalConfirmBtn');
-          var mBg = document.getElementById('modalBackdrop');
-          if (mClose) mClose.addEventListener('click', closeModal);
-          if (mCancel) mCancel.addEventListener('click', closeModal);
-          if (mConfirm) {
-            mConfirm.addEventListener('click', function () {
-              if (typeof modalConfirmCb === 'function') modalConfirmCb();
+          var closeBtn = document.getElementById('modalCloseBtn');
+          var cancelBtn = document.getElementById('modalCancelBtn');
+          var confirmBtn = document.getElementById('modalConfirmBtn');
+          var backdrop = document.getElementById('modalBackdrop');
+
+          if (closeBtn) closeBtn.addEventListener('click', closeModal);
+          if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+          if (backdrop) {
+            backdrop.addEventListener('click', function (e) {
+              if (e.target === backdrop) closeModal();
             });
           }
-          if (mBg) {
-            mBg.addEventListener('click', function (ev) {
-              if (ev.target === mBg) closeModal();
+          if (confirmBtn) {
+            confirmBtn.addEventListener('click', function () {
+              if (typeof modalConfirmCb === 'function') modalConfirmCb();
+              else closeModal();
             });
           }
 
-          renderActiveTab();
+          switchTab('overview');
         } catch (err) {
           showError(err && err.message ? err.message : String(err));
         }
-      }
-
-      window.addEventListener('error', function (ev) {
-        if (ev && ev.message) showError(ev.message);
-      });
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
+      };
     })();
   </script>
 </body>
