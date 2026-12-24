@@ -1129,50 +1129,140 @@
     /* ================= DRL RUBRIC & DEFAULTS ================= */
     var DRL_SECTIONS = [
       { id: '1', title: 'Mục 1: Pháp luật & Nội quy Trường', max: 25, subs: [
-        { id: '1.1', title: '1.1 Chấp hành pháp luật & Quy chế', max: 10 },
+        { id: '1.1', title: '1.1 Chấp hành pháp luật, chủ trương & quy chế', max: 10 },
         { id: '1.2', title: '1.2 Nghĩa vụ SV & Hoạt động bắt buộc', max: 15 },
         { id: '1.3', title: '1.3–1.7 Trừ điểm Mục 1', max: 0, isDeduct: true }
       ]},
       { id: '2', title: 'Mục 2: Học tập & NCKH', max: 20, subs: [
-        { id: '2.1', title: '2.1 Ý thức, thái độ học tập', max: 7 },
-        { id: '2.2', title: '2.2 NCKH, CLB học thuật, thi Olympic', max: 3 },
-        { id: '2.3', title: '2.3 Kết quả học tập (GPA học kỳ)', max: 10 }
+        { id: '2.1', title: '2.1 Học tập & NCKH, bài báo khoa học', max: 20 },
+        { id: '2.2', title: '2.2 Kỳ thi, Olympic, khởi nghiệp & đổi mới sáng tạo', max: 10 },
+        { id: '2.3', title: '2.3 Kết quả học tập, tiến bộ & chứng chỉ', max: 20 },
+        { id: '2.4', title: '2.4–2.6 Trừ điểm Mục 2', max: 0, isDeduct: true }
       ]},
-      { id: '3', title: 'Mục 3: Hoạt động chính trị, XH, VH-VN-TDTT', max: 20, subs: [
-        { id: '3.1', title: '3.1 Hoạt động Đoàn - Hội - CLB', max: 10 },
-        { id: '3.2', title: '3.2 Tình nguyện, hiến máu, phong trào', max: 10 }
+      { id: '3', title: 'Mục 3: Hoạt động CT-XH, VH-VN-TDTT & Phòng chống TNXH', max: 20, subs: [
+        { id: '3.1', title: '3.1 Hoạt động chính trị, XH, VH-VN-TDTT', max: 10 },
+        { id: '3.2', title: '3.2 Công ích, tình nguyện, an sinh xã hội', max: 10 },
+        { id: '3.3', title: '3.3 Tuyên truyền, môi trường & sức khỏe cộng đồng', max: 10 },
+        { id: '3.4', title: '3.4–3.5 Trừ điểm Mục 3', max: 0, isDeduct: true }
       ]},
-      { id: '4', title: 'Mục 4: Phẩm chất công dân & Quan hệ cộng đồng', max: 25, subs: [
-        { id: '4.1', title: '4.1 Quan hệ cộng đồng, tôn trọng thầy cô bạn bè', max: 10 },
-        { id: '4.2', title: '4.2 Tuyên truyền, hoạt động cộng đồng & xã hội', max: 15 }
+      { id: '4', title: 'Mục 4: Trách nhiệm công dân trong quan hệ cộng đồng', max: 15, subs: [
+        { id: '4.1', title: '4.1 Chấp hành & tuyên truyền chủ trương, pháp luật', max: 10 },
+        { id: '4.2', title: '4.2 Hoạt động cộng đồng, khen thưởng & hiến máu', max: 10 },
+        { id: '4.3', title: '4.3–4.4 Trừ điểm Mục 4', max: 0, isDeduct: true }
       ]},
-      { id: '5', title: 'Mục 5: Cán bộ lớp, Đoàn, Hội & Thành tích đặc biệt', max: 10, subs: [
-        { id: '5.1', title: '5.1 Cán bộ lớp / Đoàn / Hội', max: 10 },
-        { id: '5.2', title: '5.2 Khen thưởng đặc biệt', max: 10 }
+      { id: '5', title: 'Mục 5: Cán bộ lớp, Đoàn/Hội & Thành tích khen thưởng', max: 20, subs: [
+        { id: '5.1', title: '5.1 Công tác quản lý lớp, Đoàn/Hội & Đảng', max: 15 },
+        { id: '5.2', title: '5.2 Hỗ trợ hoạt động chung của lớp, khoa, Trường', max: 5 },
+        { id: '5.3', title: '5.3 Khen thưởng NCKH, cuộc thi, sáng kiến', max: 10 },
+        { id: '5.4', title: '5.4–5.5 Trừ điểm Mục 5', max: 0, isDeduct: true }
       ]}
     ];
 
     function createDefaultDrlItems() {
       return [
-        { id: 'def_1_1_a', subId: '1.1', title: 'Chấp hành tốt pháp luật, không tệ nạn XH', points: 5, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (không vi phạm pháp luật)', proofUrl: '' },
-        { id: 'def_1_1_b', subId: '1.1', title: 'Chấp hành tốt Quy chế đào tạo & quy định Trường', points: 5, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (không vi phạm quy chế)', proofUrl: '' },
-        { id: 'def_1_2_a', subId: '1.2', title: 'Thực hiện đầy đủ nghĩa vụ SV (BHYT, KSK, hồ sơ)', points: 5, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (đóng BHYT, KSK đủ)', proofUrl: '' },
-        { id: 'def_1_2_b', subId: '1.2', title: 'Tham gia đầy đủ hoạt động bắt buộc / SHCD', points: 10, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (SHCD đầu năm/khóa)', proofUrl: '' },
-        { id: 'def_2_1_a', subId: '2.1', title: 'Đi học đầy đủ, đúng giờ, chấp hành nội quy lớp', points: 4, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (chuyên cần tốt)', proofUrl: '' },
-        { id: 'def_2_1_b', subId: '2.1', title: 'Ý thức, thái độ học tập nghiêm túc', points: 3, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (thái độ học tập tốt)', proofUrl: '' },
-        { id: 'def_4_1_a', subId: '4.1', title: 'Sống hòa đồng, tôn trọng thầy cô & cộng đồng', points: 5, isDefault: true, note: 'Điểm có sẵn — không cần hoạt động (quan hệ cộng đồng tốt)', proofUrl: '' }
+        { id: 'def_1_1_a', subId: '1.1', title: 'Chấp hành tốt pháp luật; không tham gia các tệ nạn xã hội', points: 5, isDefault: true, note: 'Điểm có sẵn (1.1) — không vi phạm pháp luật & tệ nạn XH', proofUrl: '' },
+        { id: 'def_1_1_b', subId: '1.1', title: 'Chấp hành tốt Quy chế đào tạo, Quy định CTSV và các quy định khác', points: 5, isDefault: true, note: 'Điểm có sẵn (1.1) — không vi phạm quy chế', proofUrl: '' },
+        { id: 'def_1_2_a', subId: '1.2', title: 'Thực hiện đầy đủ nghĩa vụ của SV theo quy định Nhà trường', points: 5, isDefault: true, note: 'Điểm có sẵn (1.2) — BHYT, KSK, hồ sơ SV', proofUrl: '' },
+        { id: 'def_1_2_b', subId: '1.2', title: 'Tham gia đầy đủ hoạt động bắt buộc & hoàn thành bài thu hoạch/đánh giá', points: 10, isDefault: true, note: 'Điểm có sẵn (1.2) — SHCD / hoạt động bắt buộc', proofUrl: '' },
+        { id: 'def_2_1_a', subId: '2.1', title: 'Tham gia đầy đủ, đúng giờ và nghiêm túc trong học tập, thực hành, thực tập', points: 5, isDefault: true, note: 'Điểm có sẵn (2.1.1) — chuyên cần học tập & lâm sàng', proofUrl: '' },
+        { id: 'def_2_2_a', subId: '2.2', title: 'Tham gia đầy đủ, đúng thời gian các kỳ kiểm tra, thi theo kế hoạch', points: 2, isDefault: true, note: 'Điểm có sẵn (2.2.1) — tham gia thi đúng lịch', proofUrl: '' },
+        { id: 'def_4_1_a', subId: '4.1', title: 'Có ý thức trách nhiệm công dân; chấp hành tốt chủ trương, pháp luật tại nơi cư trú & cộng đồng', points: 5, isDefault: true, note: 'Điểm có sẵn (4.1) — trách nhiệm công dân', proofUrl: '' }
       ];
     }
 
-    var DRL_SUGGESTIONS = [
-      { subId: '2.3', title: 'Kết quả học tập đạt loại Khá', points: 5 },
-      { subId: '2.3', title: 'Kết quả học tập đạt loại Giỏi', points: 8 },
-      { subId: '2.3', title: 'Kết quả học tập đạt loại Xuất sắc', points: 10 },
-      { subId: '3.1', title: 'Tham gia hoạt động Đoàn - Hội / Tình nguyện', points: 3 },
-      { subId: '3.2', title: 'Hiến máu tình nguyện', points: 5 },
-      { subId: '4.2', title: 'Tham gia công tác xã hội / Mùa hè xanh', points: 5 },
-      { subId: '5.1', title: 'Ban cán sự lớp / BCH Chi đoàn hoàn thành tốt', points: 5 }
+    // Complete 5-section DRL criteria catalog aligned with BẢNG ĐRL MỚI_3.pdf
+    var DRL_CRITERIA_CATALOG = [
+      // Mục 1 (Trần 25đ)
+      { id: 'c_1_1_a', secId: '1', subId: '1.1', title: 'Chấp hành tốt pháp luật; không tham gia các tệ nạn xã hội', points: 5, desc: 'Tiêu chí 1.1 (+5đ)', isDefaultCrit: true, defaultId: 'def_1_1_a' },
+      { id: 'c_1_1_b', secId: '1', subId: '1.1', title: 'Chấp hành tốt Quy chế đào tạo, Quy định CTSV và các quy định khác', points: 5, desc: 'Tiêu chí 1.1 (+5đ)', isDefaultCrit: true, defaultId: 'def_1_1_b' },
+      { id: 'c_1_2_a', secId: '1', subId: '1.2', title: 'Thực hiện đầy đủ nghĩa vụ của SV theo quy định Nhà trường', points: 5, desc: 'Tiêu chí 1.2 (+5đ)', isDefaultCrit: true, defaultId: 'def_1_2_a' },
+      { id: 'c_1_2_b', secId: '1', subId: '1.2', title: 'Tham gia đầy đủ hoạt động bắt buộc & hoàn thành bài thu hoạch/đánh giá', points: 10, desc: 'Tiêu chí 1.2 (+10đ)', isDefaultCrit: true, defaultId: 'def_1_2_b' },
+      { id: 'c_1_3_a', secId: '1', subId: '1.3', title: '1.3 Vi phạm pháp luật hoặc tham gia các tệ nạn xã hội', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_1_4_a', secId: '1', subId: '1.3', title: '1.4 Vi phạm Quy chế đào tạo, Quy định CTSV hoặc quy định khác', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_1_5_a', secId: '1', subId: '1.3', title: '1.5 Không tham gia / không hoàn thành hoạt động bắt buộc (SHCD, thu hoạch...)', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_1_6_a', secId: '1', subId: '1.3', title: '1.6 Không thực hiện đầy đủ nghĩa vụ SV (BHYT, KSK, hồ sơ SV...)', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_1_7_a', secId: '1', subId: '1.3', title: '1.7 Kê khai không trung thực hoặc sử dụng minh chứng không hợp lệ', points: -10, desc: 'Trừ 10đ/lần' },
+
+      // Mục 2 (Trần 20đ)
+      { id: 'c_2_1_1', secId: '2', subId: '2.1', title: '2.1.1 Tham gia đầy đủ, đúng giờ và nghiêm túc trong học tập, thực hành, thực tập', points: 5, desc: 'Cộng 5đ', isDefaultCrit: true, defaultId: 'def_2_1_a' },
+      { id: 'c_2_1_2_qd', secId: '2', subId: '2.1', title: '2.1.2 Có tên trong Quyết định giao thực hiện đề tài NCKH', points: 2, desc: 'Cộng 2đ' },
+      { id: 'c_2_1_2_cn', secId: '2', subId: '2.1', title: '2.1.2 Chủ nhiệm đề tài NCKH đã được nghiệm thu', points: 10, desc: 'Cộng 10đ' },
+      { id: 'c_2_1_2_tv', secId: '2', subId: '2.1', title: '2.1.2 Thành viên đề tài NCKH đã được nghiệm thu', points: 4, desc: 'Cộng 4đ' },
+      { id: 'c_2_1_2_vn1', secId: '2', subId: '2.1', title: '2.1.2 Tác giả chính bài báo khoa học trong nước', points: 6, desc: 'Cộng 6đ' },
+      { id: 'c_2_1_2_qt1', secId: '2', subId: '2.1', title: '2.1.2 Tác giả chính bài báo khoa học quốc tế', points: 10, desc: 'Cộng 10đ' },
+      { id: 'c_2_1_2_vn2', secId: '2', subId: '2.1', title: '2.1.2 Đồng tác giả bài báo khoa học trong nước', points: 2, desc: 'Cộng 2đ' },
+      { id: 'c_2_1_2_qt2', secId: '2', subId: '2.1', title: '2.1.2 Đồng tác giả bài báo khoa học quốc tế', points: 4, desc: 'Cộng 4đ' },
+
+      { id: 'c_2_2_1', secId: '2', subId: '2.2', title: '2.2.1 Tham gia đầy đủ, đúng thời gian các kỳ kiểm tra, thi theo kế hoạch', points: 2, desc: 'Cộng 2đ', isDefaultCrit: true, defaultId: 'def_2_2_a' },
+      { id: 'c_2_2_2_tr', secId: '2', subId: '2.2', title: '2.2.2 Thi chuyên ngành, Olympic, khởi nghiệp, đổi mới sáng tạo cấp Trường', points: 2, desc: 'Cộng 2đ' },
+      { id: 'c_2_2_2_ch', secId: '2', subId: '2.2', title: '2.2.2 Thi chuyên ngành, Olympic, khởi nghiệp, đổi mới sáng tạo cấp cao hơn', points: 5, desc: 'Cộng 5đ' },
+
+      { id: 'c_2_3_xs', secId: '2', subId: '2.3', title: '2.3.1 Kết quả học tập học kỳ xếp loại Xuất sắc (3,60 – 4,00)', points: 10, desc: 'Tự thay thế mức xếp loại 2.3.1 cũ', replaceGroup: '2.3.1' },
+      { id: 'c_2_3_g',  secId: '2', subId: '2.3', title: '2.3.1 Kết quả học tập học kỳ xếp loại Giỏi (3,20 – dưới 3,60)', points: 8, desc: 'Tự thay thế mức xếp loại 2.3.1 cũ', replaceGroup: '2.3.1' },
+      { id: 'c_2_3_k',  secId: '2', subId: '2.3', title: '2.3.1 Kết quả học tập học kỳ xếp loại Khá (2,50 – dưới 3,20)', points: 5, desc: 'Tự thay thế mức xếp loại 2.3.1 cũ', replaceGroup: '2.3.1' },
+      { id: 'c_2_3_2',  secId: '2', subId: '2.3', title: '2.3.2 ĐTB chung kỳ sau cao hơn kỳ trước & từ Khá trở lên (hoặc 2 kỳ liên tiếp Xuất sắc)', points: 2, desc: 'Cộng 2đ' },
+      { id: 'c_2_3_3_nn34', secId: '2', subId: '2.3', title: '2.3.3 Chứng chỉ ngoại ngữ tương đương bậc 3 hoặc bậc 4 (KNLNN 6 bậc VN)', points: 5, desc: 'Cộng 5đ' },
+      { id: 'c_2_3_3_nn56', secId: '2', subId: '2.3', title: '2.3.3 Chứng chỉ ngoại ngữ tương đương bậc 5 hoặc bậc 6 (KNLNN 6 bậc VN)', points: 10, desc: 'Cộng 10đ' },
+      { id: 'c_2_3_3_it1',  secId: '2', subId: '2.3', title: '2.3.3 Chứng chỉ ứng dụng CNTT cơ bản', points: 2, desc: 'Cộng 2đ' },
+      { id: 'c_2_3_3_it2',  secId: '2', subId: '2.3', title: '2.3.3 Chứng chỉ ứng dụng CNTT nâng cao', points: 5, desc: 'Cộng 5đ' },
+
+      { id: 'c_2_4_a', secId: '2', subId: '2.4', title: '2.4 Bị cấm thi theo quy định', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_2_5_a', secId: '2', subId: '2.4', title: '2.5 Bị xóa tên khỏi danh sách thực hiện đề tài NCKH do quá thời hạn', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_2_6_a', secId: '2', subId: '2.4', title: '2.6 Bị cảnh báo học vụ trong học kỳ được đánh giá', points: -10, desc: 'Trừ 10đ' },
+
+      // Mục 3 (Trần 20đ)
+      { id: 'c_3_1_1_k', secId: '3', subId: '3.1', title: '3.1.1 Tham gia VH-VN-TDTT cấp Khoa', points: 1, desc: 'Cộng 1đ/lần' },
+      { id: 'c_3_1_1_t', secId: '3', subId: '3.1', title: '3.1.1 Tham gia VH-VN-TDTT cấp Trường', points: 3, desc: 'Cộng 3đ/lần' },
+      { id: 'c_3_1_2_k', secId: '3', subId: '3.1', title: '3.1.2 Tham gia tổ chức VH-VN-TDTT cấp Khoa', points: 2, desc: 'Cộng 2đ/lần' },
+      { id: 'c_3_1_2_t', secId: '3', subId: '3.1', title: '3.1.2 Tham gia tổ chức VH-VN-TDTT cấp Trường', points: 5, desc: 'Cộng 5đ/lần' },
+
+      { id: 'c_3_2_1_k', secId: '3', subId: '3.2', title: '3.2.1 Tham gia công ích, tình nguyện, an sinh XH cấp Khoa', points: 1, desc: 'Cộng 1đ/lần' },
+      { id: 'c_3_2_1_t', secId: '3', subId: '3.2', title: '3.2.1 Tham gia công ích, tình nguyện, an sinh XH cấp Trường', points: 3, desc: 'Cộng 3đ/lần' },
+      { id: 'c_3_2_2_k', secId: '3', subId: '3.2', title: '3.2.2 Tham gia tổ chức công ích, tình nguyện cấp Khoa', points: 2, desc: 'Cộng 2đ/lần' },
+      { id: 'c_3_2_2_t', secId: '3', subId: '3.2', title: '3.2.2 Tham gia tổ chức công ích, tình nguyện cấp Trường', points: 5, desc: 'Cộng 5đ/lần' },
+
+      { id: 'c_3_3_1_k', secId: '3', subId: '3.3', title: '3.3.1 Tham gia tuyên truyền, môi trường, phòng chống TNXH, sức khỏe cộng đồng cấp Khoa', points: 1, desc: 'Cộng 1đ/lần' },
+      { id: 'c_3_3_1_t', secId: '3', subId: '3.3', title: '3.3.1 Tham gia tuyên truyền, môi trường, phòng chống TNXH, sức khỏe cộng đồng cấp Trường', points: 3, desc: 'Cộng 3đ/lần' },
+      { id: 'c_3_3_2_k', secId: '3', subId: '3.3', title: '3.3.2 Tham gia tổ chức tuyên truyền, môi trường, sức khỏe cộng đồng cấp Khoa', points: 2, desc: 'Cộng 2đ/lần' },
+      { id: 'c_3_3_2_t', secId: '3', subId: '3.3', title: '3.3.2 Tham gia tổ chức tuyên truyền, môi trường, sức khỏe cộng đồng cấp Trường', points: 5, desc: 'Cộng 5đ/lần' },
+
+      { id: 'c_3_4_a', secId: '3', subId: '3.4', title: '3.4 Đã đăng ký/xác nhận tham gia hoạt động nhưng không tham gia không lý do', points: -2, desc: 'Trừ 2đ/lần' },
+      { id: 'c_3_5_a', secId: '3', subId: '3.4', title: '3.5 Không tham gia hoạt động theo phân công/triệu tập của Trường không lý do', points: -5, desc: 'Trừ 5đ/lần' },
+
+      // Mục 4 (Trần 15đ)
+      { id: 'c_4_1_a', secId: '4', subId: '4.1', title: '4.1 Chấp hành tốt chủ trương, pháp luật tại nơi cư trú & cộng đồng', points: 5, desc: 'Cộng 5đ', isDefaultCrit: true, defaultId: 'def_4_1_a' },
+      { id: 'c_4_1_b', secId: '4', subId: '4.1', title: '4.1 Tham gia tuyên truyền hoặc cuộc thi tìm hiểu chủ trương, pháp luật', points: 5, desc: 'Cộng 5đ/lần' },
+      { id: 'c_4_2_1_k', secId: '4', subId: '4.2', title: '4.2.1 Tham gia hoạt động cộng đồng do Khoa/Trường tổ chức hoặc cử — Cấp Khoa', points: 2, desc: 'Cộng 2đ/lần' },
+      { id: 'c_4_2_1_t', secId: '4', subId: '4.2', title: '4.2.1 Tham gia hoạt động cộng đồng do Khoa/Trường tổ chức hoặc cử — Cấp Trường', points: 5, desc: 'Cộng 5đ/lần' },
+      { id: 'c_4_2_2_k', secId: '4', subId: '4.2', title: '4.2.2 Có đóng góp tích cực được ghi nhận, biểu dương, khen thưởng — Cấp Khoa', points: 5, desc: 'Cộng 5đ/lần' },
+      { id: 'c_4_2_2_t', secId: '4', subId: '4.2', title: '4.2.2 Có đóng góp tích cực được ghi nhận, biểu dương, khen thưởng — Cấp Trường', points: 10, desc: 'Cộng 10đ/lần' },
+      { id: 'c_4_2_3',   secId: '4', subId: '4.2', title: '4.2.3 Hiến máu tình nguyện có giấy chứng nhận/xác nhận', points: 10, desc: 'Cộng 10đ/lần' },
+      { id: 'c_4_3_a',   secId: '4', subId: '4.3', title: '4.3 Ảnh hưởng trật tự, vệ sinh, cảnh quan, môi trường nơi công cộng (có văn bản)', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_4_4_a',   secId: '4', subId: '4.3', title: '4.4 Hành vi không phù hợp trong quan hệ cộng đồng, ảnh hưởng uy tín Trường (có văn bản)', points: -5, desc: 'Trừ 5đ/lần' },
+
+      // Mục 5 (Trần 20đ)
+      { id: 'c_5_1_1_a', secId: '5', subId: '5.1', title: '5.1.1 Lớp trưởng / Bí thư Chi đoàn / UV BCH Đoàn-HSV Trường / Chi hội trưởng / Đội trưởng', points: 10, desc: 'Tự thay thế mức 5.1.1 cũ', replaceGroup: '5.1.1' },
+      { id: 'c_5_1_1_b', secId: '5', subId: '5.1', title: '5.1.1 Thành viên Ban cán sự lớp / BCH Chi đoàn / BCH Liên Chi hội SV', points: 7, desc: 'Tự thay thế mức 5.1.1 cũ', replaceGroup: '5.1.1' },
+      { id: 'c_5_1_1_c', secId: '5', subId: '5.1', title: '5.1.1 Trưởng tổ/nhóm học tập hoàn thành tốt nhiệm vụ', points: 3, desc: 'Tự thay thế mức 5.1.1 cũ', replaceGroup: '5.1.1' },
+      { id: 'c_5_1_2_a', secId: '5', subId: '5.1', title: '5.1.2 Hoàn thành lớp bồi dưỡng nhận thức về Đảng trong năm học', points: 3, desc: 'Cộng 3đ' },
+      { id: 'c_5_1_2_b', secId: '5', subId: '5.1', title: '5.1.2 Đoàn viên ưu tú / kết nạp Đảng / Đảng viên xếp loại mức II trở lên', points: 5, desc: 'Cộng 5đ' },
+      { id: 'c_5_2_a',   secId: '5', subId: '5.2', title: '5.2 Hỗ trợ & tham gia tích cực hoạt động chung lớp, khoa, Trường (được ghi nhận)', points: 5, desc: 'Cộng 5đ' },
+      { id: 'c_5_3_k',   secId: '5', subId: '5.3', title: '5.3 Đạt Giải I, II, III / khen thưởng NCKH, cuộc thi, sáng kiến — Cấp Khoa', points: 5, desc: 'Không gồm Giải Khuyến khích' },
+      { id: 'c_5_3_t',   secId: '5', subId: '5.3', title: '5.3 Đạt Giải I, II, III / khen thưởng NCKH, cuộc thi, sáng kiến — Cấp Trường', points: 8, desc: 'Không gồm Giải Khuyến khích' },
+      { id: 'c_5_3_c',   secId: '5', subId: '5.3', title: '5.3 Đạt Giải I, II, III / khen thưởng NCKH, cuộc thi, sáng kiến — Cấp cao hơn', points: 10, desc: 'Không gồm Giải Khuyến khích' },
+      { id: 'c_5_4_a',   secId: '5', subId: '5.4', title: '5.4 Cán bộ lớp/Đoàn/Hội không thực hiện nhiệm vụ hoặc vắng họp triệu tập không lý do', points: -5, desc: 'Trừ 5đ/lần' },
+      { id: 'c_5_5_a',   secId: '5', subId: '5.4', title: '5.5 Đảng viên được xếp loại mức 4', points: -10, desc: 'Trừ 10đ' }
     ];
+
+    function getSubMeta(subId) {
+      for (var i = 0; i < DRL_SECTIONS.length; i++) {
+        var sec = DRL_SECTIONS[i];
+        for (var j = 0; j < sec.subs.length; j++) {
+          if (sec.subs[j].id === subId) return { sec: sec, sub: sec.subs[j] };
+        }
+      }
+      return { sec: DRL_SECTIONS[0], sub: DRL_SECTIONS[0].subs[0] };
+    }
 
     /* ================= DUTY DEFAULTS ================= */
     var MEMBER_PALETTE = [
@@ -1480,6 +1570,7 @@
     var drlSubTab = 'overview';
     var drlProofFilter = 'all';
     var drlOpenSections = { '1': true, '2': true, '3': false, '4': false, '5': false };
+    var drlFormDraft = { secId: '2', subId: '2.3', critId: 'c_2_3_g', proofUrl: '', note: '' };
     var academicSubTab = 'pct';
     var pctFormula = '10-30-60';
     var pctVals = { a: '', b: '', c: '' };
@@ -1656,11 +1747,13 @@
     /* ================= DRL CALCULATIONS ================= */
     function calcDrlSummary(sem) {
       var list = (sem && sem.drlItems) || [];
-      var secTotals = {}, subTotals = {};
+      var secTotals = {}, subPosTotals = {}, subDeductTotals = {}, subTotals = {};
       var defaultPts = 0, proofNeed = 0, proofHave = 0;
 
       list.forEach(function (it) {
         var pt = Number(it.points) || 0;
+        if (pt < 0) subDeductTotals[it.subId] = (subDeductTotals[it.subId] || 0) + pt;
+        else subPosTotals[it.subId] = (subPosTotals[it.subId] || 0) + pt;
         subTotals[it.subId] = (subTotals[it.subId] || 0) + pt;
         if (it.isDefault) defaultPts += pt;
         else if (pt > 0) {
@@ -1671,14 +1764,22 @@
 
       var grand = 0;
       DRL_SECTIONS.forEach(function (sec) {
-        var sSum = 0;
+        var posSum = 0;
+        var deductSum = 0;
         sec.subs.forEach(function (sub) {
-          var raw = subTotals[sub.id] || 0;
-          sSum += sub.isDeduct ? raw : Math.min(sub.max, Math.max(0, raw));
+          var pRaw = subPosTotals[sub.id] || 0;
+          var dRaw = subDeductTotals[sub.id] || 0;
+          if (sub.isDeduct) {
+            deductSum += (pRaw + dRaw);
+          } else {
+            posSum += Math.min(sub.max, Math.max(0, pRaw));
+            deductSum += Math.min(0, dRaw);
+          }
         });
-        sSum = Math.min(sec.max, Math.max(0, sSum));
-        secTotals[sec.id] = sSum;
-        grand += sSum;
+        var secFinal = Math.min(sec.max, Math.max(0, posSum)) + deductSum;
+        secFinal = Math.min(sec.max, Math.max(0, secFinal));
+        secTotals[sec.id] = secFinal;
+        grand += secFinal;
       });
       grand = Math.min(100, Math.max(0, grand));
 
@@ -2284,6 +2385,107 @@
     }
 
     /* ================= RENDER TAB 3: ĐRL ================= */
+    function getCriteriaBySub(subId) {
+      return DRL_CRITERIA_CATALOG.filter(function (c) { return c.subId === subId; });
+    }
+
+    function getSelectedCriterion(subId, critId) {
+      var list = getCriteriaBySub(subId);
+      var found = list.filter(function (c) { return c.id === critId; })[0];
+      return found || list[0] || DRL_CRITERIA_CATALOG[0];
+    }
+
+    function countCriterionAdded(activeSem, crit) {
+      var items = (activeSem && activeSem.drlItems) || [];
+      var cNorm = normNoAccent(String(crit.title || '').replace(/^\d+(?:\.\d+)*\s+/, ''));
+      return items.filter(function (it) {
+        if (crit.defaultId && it.id === crit.defaultId) return true;
+        if (it.subId !== crit.subId) return false;
+        var itNorm = normNoAccent(String(it.title || '').replace(/^\d+(?:\.\d+)*\s+/, ''));
+        return itNorm === cNorm;
+      }).length;
+    }
+
+    function hasDefaultCriterionActive(activeSem, crit) {
+      if (!crit || !crit.isDefaultCrit) return false;
+      var items = (activeSem && activeSem.drlItems) || [];
+      return items.some(function (it) {
+        return !!it.isDefault && (it.id === crit.defaultId || (it.subId === crit.subId && normNoAccent(String(it.title || '').replace(/^\d+(?:\.\d+)*\s+/, '')) === normNoAccent(String(crit.title || '').replace(/^\d+(?:\.\d+)*\s+/, ''))));
+      });
+    }
+
+    function renderDrlCritOptionsHtml(activeSem, subId, selectedCritId) {
+      var subCrits = getCriteriaBySub(subId);
+      return subCrits.map(function (c) {
+        var added = countCriterionAdded(activeSem, c);
+        var isDefActive = hasDefaultCriterionActive(activeSem, c);
+        var ptTxt = (c.points > 0 ? '+' : '−') + Math.abs(c.points) + 'đ';
+        var statusTxt = isDefActive
+          ? (' • ✦ Có sẵn' + (added > 1 ? (' ×' + added) : ''))
+          : (added > 0 ? (' • Đã chấm' + (added > 1 ? (' ×' + added) : '')) : '');
+        return '<option value="' + esc(c.id) + '"' + (c.id === selectedCritId ? ' selected' : '') + '>' +
+          esc(c.title + ' (' + ptTxt + statusTxt + ')') +
+        '</option>';
+      }).join('');
+    }
+
+    function renderDrlCritPreviewHtml(activeSem, crit) {
+      if (!crit) return '';
+      var isNeg = crit.points < 0;
+      var ptTxt = (crit.points > 0 ? '+' : '−') + Math.abs(crit.points) + 'đ';
+      var added = countCriterionAdded(activeSem, crit);
+      var isDefActive = hasDefaultCriterionActive(activeSem, crit);
+      return '<div class="card-soft stack-sm" style="padding:10px 12px;border-left:4px solid ' + (isNeg ? 'var(--red)' : (isDefActive ? 'var(--amber)' : 'var(--emerald)')) + ';">' +
+        '<div class="row-between wrap" style="gap:6px;">' +
+          '<div class="row wrap" style="gap:5px;">' +
+            '<span class="badge ' + (isNeg ? 'badge-red' : 'badge-emerald') + '">' + (isNeg ? 'Trừ điểm: ' : 'Cộng điểm: ') + ptTxt + '</span>' +
+            (isDefActive
+              ? '<span class="badge badge-amber">✦ Đã có sẵn (trong 37đ gốc)</span>'
+              : (added > 0 ? '<span class="badge badge-brand">✓ Đã chấm' + (added > 1 ? (' ×' + added) : '') + '</span>' : '')) +
+          '</div>' +
+          '<span class="muted" style="font-size:11.5px;">Tự động theo tiêu chí</span>' +
+        '</div>' +
+        (crit.desc ? '<div class="muted" style="font-size:12px;">' + esc(crit.desc) + '</div>' : '') +
+        (isDefActive ? '<div style="font-size:11.5px;color:var(--amber-dark);font-weight:600;">Mục này đã được cộng sẵn trong 37đ gốc của học kỳ, bạn không cần bấm lưu thêm (trừ khi đã xóa trước đó).</div>' : '') +
+        (crit.replaceGroup ? '<div style="font-size:11.5px;color:var(--brand);font-weight:600;">Lưu ý: Khi lưu sẽ tự thay thế mức cũ của nhóm ' + esc(crit.replaceGroup) + '.</div>' : '') +
+      '</div>';
+    }
+
+    function updateDrlSubSelectAndHint() {
+      var activeSem = getActiveSemester();
+      var sum = calcDrlSummary(activeSem);
+      var secObj = DRL_SECTIONS.filter(function (s) { return s.id === drlFormDraft.secId; })[0] || DRL_SECTIONS[0];
+      var subSel = document.getElementById('drlFormSub');
+      if (subSel) {
+        var validSub = secObj.subs.some(function (sb) { return sb.id === drlFormDraft.subId; });
+        if (!validSub) drlFormDraft.subId = secObj.subs[0].id;
+        subSel.innerHTML = secObj.subs.map(function (sb) {
+          var raw = sum.subTotals[sb.id] || 0;
+          var info = sb.isDeduct ? ('hiện ' + fmtNum(raw, 1) + 'đ') : (fmtNum(Math.min(sb.max, Math.max(0, raw)), 1) + '/' + sb.max + 'đ');
+          return '<option value="' + esc(sb.id) + '"' + (sb.id === drlFormDraft.subId ? ' selected' : '') + '>' + esc(sb.title) + ' (' + info + ')</option>';
+        }).join('');
+      }
+      var hintEl = document.getElementById('drlFormSubHint');
+      if (hintEl) {
+        var meta = getSubMeta(drlFormDraft.subId);
+        var curSub = sum.subTotals[meta.sub.id] || 0;
+        var curSec = sum.secTotals[meta.sec.id] || 0;
+        if (meta.sub.isDeduct) {
+          hintEl.innerHTML = '<span style="color:var(--red);">Mục trừ điểm vi phạm</span> • Mục ' + meta.sec.id + ' hiện có <strong>' + fmtNum(curSec, 1) + '/' + meta.sec.max + 'đ</strong>.';
+        } else {
+          var remSub = Math.max(0, meta.sub.max - Math.max(0, curSub));
+          var remSec = Math.max(0, meta.sec.max - curSec);
+          hintEl.innerHTML = 'Tiểu mục ' + esc(meta.sub.id) + ': <strong>' + fmtNum(Math.min(meta.sub.max, Math.max(0, curSub)), 1) + '/' + meta.sub.max + 'đ</strong> (còn trống <strong>' + fmtNum(remSub, 1) + 'đ</strong>) • Mục ' + meta.sec.id + ' còn trống <strong>' + fmtNum(remSec, 1) + 'đ</strong>.';
+        }
+      }
+      var critObj = getSelectedCriterion(drlFormDraft.subId, drlFormDraft.critId);
+      drlFormDraft.critId = critObj ? critObj.id : '';
+      var critSel = document.getElementById('drlFormCrit');
+      if (critSel) critSel.innerHTML = renderDrlCritOptionsHtml(activeSem, drlFormDraft.subId, drlFormDraft.critId);
+      var critPrev = document.getElementById('drlFormCritPreview');
+      if (critPrev) critPrev.innerHTML = renderDrlCritPreviewHtml(activeSem, critObj);
+    }
+
     function renderDrlTab() {
       var activeSem = getActiveSemester();
       var list = activeSem.drlItems || [];
@@ -2321,7 +2523,14 @@
         html += '<div class="card-soft stack-sm" style="background:var(--amber-soft);border-color:var(--amber-border);">' +
           '<div style="font-size:12.5px;color:var(--amber-dark);">' +
             '<span class="badge badge-amber" style="margin-right:6px;">✦ Có sẵn</span>' +
-            'Là 7 mục <strong>tự có điểm sẵn (37đ)</strong>, không cần đi hoạt động.' +
+            'Gồm 7 mục <strong>tự có điểm sẵn (37đ)</strong>, không cần đi hoạt động:' +
+            '<div style="margin-top:5px;line-height:1.55;">' +
+              '• <strong>Mục 1.1 (+10đ):</strong> Chấp hành pháp luật (+5đ) & Quy chế Trường (+5đ)<br/>' +
+              '• <strong>Mục 1.2 (+15đ):</strong> Nghĩa vụ SV (+5đ) & Hoạt động bắt buộc/SHCD (+10đ)<br/>' +
+              '• <strong>Mục 2.1.1 (+5đ):</strong> Đi học, thực hành, thực tập đầy đủ, nghiêm túc<br/>' +
+              '• <strong>Mục 2.2.1 (+2đ):</strong> Tham gia kiểm tra, thi đúng thời gian quy định<br/>' +
+              '• <strong>Mục 4.1 (+5đ):</strong> Trách nhiệm công dân tại nơi cư trú & cộng đồng' +
+            '</div>' +
           '</div>' +
           '<div class="row wrap" style="gap:6px;">' +
             '<button type="button" class="btn btn-amber-soft btn-xs" id="drlReset37Btn">↺ Đặt lại về 37đ gốc</button>' +
@@ -2332,7 +2541,7 @@
         var has23 = list.some(function (x) { return x.subId === '2.3'; });
         if (!has23) {
           html += '<div class="card-soft row-between" style="background:var(--brand-soft);border-color:rgba(11,77,183,0.25);">' +
-            '<div style="font-size:12.5px;"><strong style="color:var(--brand);">Chưa chấm điểm học tập (Mục 2.3)</strong><div class="muted">Khá +5đ • Giỏi +8đ • Xuất sắc +10đ</div></div>' +
+            '<div style="font-size:12.5px;"><strong style="color:var(--brand);">Chưa chấm điểm học tập (Mục 2.3.1)</strong><div class="muted">Khá +5đ • Giỏi +8đ • Xuất sắc +10đ</div></div>' +
             '<button type="button" class="btn btn-primary btn-xs" id="drlQuick23Btn">Chấm ngay</button>' +
           '</div>';
         }
@@ -2354,13 +2563,15 @@
           if (isOpen) {
             sec.subs.forEach(function (sub) {
               var subItems = list.filter(function (x) { return x.subId === sub.id; });
-              var subRaw = sum.subTotals[sub.id] || 0;
+              var rawSub = sum.subTotals[sub.id] || 0;
+              var subBadge = sub.isDeduct
+                ? ('<span class="badge ' + (rawSub < 0 ? 'badge-red' : 'badge-neutral') + '">' + fmtNum(rawSub, 1) + 'đ</span>')
+                : ('<span class="badge badge-neutral">' + fmtNum(Math.min(sub.max, Math.max(0, rawSub)), 1) + '/' + sub.max + 'đ</span>');
+
               html += '<div class="card-soft stack-sm" style="padding:10px;">' +
-                '<div class="row-between">' +
-                  '<strong style="font-size:13px;">' + esc(sub.title) + '</strong>' +
-                  '<span class="badge ' + (sub.isDeduct ? 'badge-red' : 'badge-brand') + '">' +
-                    (sub.isDeduct ? (fmtNum(subRaw, 1) + 'đ') : (fmtNum(Math.min(sub.max, Math.max(0, subRaw)), 1) + '/' + sub.max + 'đ')) +
-                  '</span>' +
+                '<div class="row-between wrap" style="gap:6px;">' +
+                  '<strong style="font-size:13px;color:var(--text);">' + esc(sub.title) + '</strong>' +
+                  subBadge +
                 '</div>';
               if (!subItems.length) {
                 html += '<div class="muted" style="font-size:12px;">Chưa có hoạt động nào.</div>';
@@ -2396,58 +2607,132 @@
           html += '</div>';
         });
       } else if (drlSubTab === 'add') {
-        html += '<div class="card stack-sm">' +
-          '<h3 class="section-title">⚡ Gợi ý nhanh</h3>' +
-          '<div class="row wrap" style="gap:6px;">' +
-            DRL_SUGGESTIONS.map(function (sg, idx) {
-              return '<button type="button" class="pill-item" data-drl-sug="' + idx + '">' + esc(sg.title) + ' (+' + sg.points + 'đ)</button>';
-            }).join('') +
+        var curSecObj = DRL_SECTIONS.filter(function (s) { return s.id === drlFormDraft.secId; })[0] || DRL_SECTIONS[1];
+        if (!curSecObj.subs.some(function (sb) { return sb.id === drlFormDraft.subId; })) {
+          drlFormDraft.subId = curSecObj.subs[0].id;
+        }
+        var curSubMeta = getSubMeta(drlFormDraft.subId);
+        var curSubVal = sum.subTotals[curSubMeta.sub.id] || 0;
+        var curSecVal = sum.secTotals[curSubMeta.sec.id] || 0;
+        var curCrit = getSelectedCriterion(drlFormDraft.subId, drlFormDraft.critId);
+        drlFormDraft.critId = curCrit ? curCrit.id : '';
+
+        // 1. Live score bar + 5 section pills (tap to switch section directly)
+        html += '<div class="card stack-sm" style="padding:12px;">' +
+          '<div class="row-between wrap">' +
+            '<div><span class="muted">Đang chấm • </span><strong>' + esc(activeSem.name) + '</strong></div>' +
+            '<div class="row" style="gap:6px;">' +
+              '<strong style="font-size:16px;color:var(--brand);">' + fmtNum(sum.total, 1) + '/100đ</strong>' +
+              '<span class="badge ' + sum.rank.cls + '">' + esc(sum.rank.label) + '</span>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="card stack-sm">' +
-          '<h3 class="section-title">➕ Thêm hoạt động ĐRL (' + esc(activeSem.name) + ')</h3>' +
-          '<div><label class="label">Thuộc mục</label><select id="drlAddSub" class="select">' +
+          '<div class="row wrap" style="gap:5px;">' +
             DRL_SECTIONS.map(function (sec) {
-              return sec.subs.map(function (sub) { return '<option value="' + sub.id + '">' + esc(sub.title) + '</option>'; }).join('');
+              var sc = sum.secTotals[sec.id] || 0;
+              var isFull = sc >= sec.max;
+              var isAct = drlFormDraft.secId === sec.id;
+              return '<button type="button" class="pill-item' + (isAct ? ' active' : '') + '" data-drl-add-filter="' + sec.id + '" style="padding:5px 10px;min-height:30px;font-size:12px;' + (!isAct && isFull ? 'border-color:var(--emerald);color:var(--emerald);' : '') + '">' +
+                'M' + sec.id + ': ' + fmtNum(sc, 0) + '/' + sec.max + (isFull ? ' ✓' : '') +
+              '</button>';
             }).join('') +
-          '</select></div>' +
-          '<div><label class="label">Tên hoạt động</label><input id="drlAddTitle" class="input" type="text" placeholder="VD: Tham gia hiến máu tình nguyện..." /></div>' +
-          '<div class="grid-2">' +
-            '<div><label class="label">Số điểm (âm nếu trừ)</label><input id="drlAddPts" class="input" type="text" inputmode="decimal" placeholder="VD: 5 hoặc -2" /></div>' +
-            '<div><label class="label">📎 Link Google Drive (tùy chọn)</label><input id="drlAddProof" class="input" type="url" placeholder="https://drive.google.com/..." /></div>' +
           '</div>' +
-          '<div><label class="label">Ghi chú</label><input id="drlAddNote" class="input" type="text" placeholder="VD: Giấy chứng nhận đã nộp lớp trưởng..." /></div>' +
-          '<button type="button" class="btn btn-primary btn-block" id="drlAddSubmitBtn">Lưu hoạt động vào ' + esc(activeSem.name) + '</button>' +
+          '<div style="font-size:11.5px;color:var(--amber-dark);background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;padding:7px 9px;line-height:1.45;">' +
+            '<strong>✦ Có sẵn (37đ):</strong> Mục <strong>1.1</strong> (+10đ) • <strong>1.2</strong> (+15đ) • <strong>2.1.1</strong> (+5đ) • <strong>2.2.1</strong> (+2đ) • <strong>4.1</strong> (+5đ).' +
+          '</div>' +
         '</div>';
-      } else {
-        var actItems = list.filter(function (x) { return !x.isDefault && x.points > 0; });
-        var filtered = actItems.filter(function (x) {
-          if (drlProofFilter === 'has') return !!(x.proofUrl && x.proofUrl.trim());
-          if (drlProofFilter === 'missing') return !(x.proofUrl && x.proofUrl.trim());
-          return true;
-        });
+
+        // 2. Criteria selector form (only proof link & note need typing)
+        var subHintHtml = curSubMeta.sub.isDeduct
+          ? ('<span style="color:var(--red);">Mục trừ điểm vi phạm</span> • Mục ' + curSubMeta.sec.id + ' hiện có <strong>' + fmtNum(curSecVal, 1) + '/' + curSubMeta.sec.max + 'đ</strong>.')
+          : ('Tiểu mục ' + esc(curSubMeta.sub.id) + ': <strong>' + fmtNum(Math.min(curSubMeta.sub.max, Math.max(0, curSubVal)), 1) + '/' + curSubMeta.sub.max + 'đ</strong> (còn trống <strong>' + fmtNum(Math.max(0, curSubMeta.sub.max - Math.max(0, curSubVal)), 1) + 'đ</strong>) • Mục ' + curSubMeta.sec.id + ' còn trống <strong>' + fmtNum(Math.max(0, curSubMeta.sec.max - curSecVal), 1) + 'đ</strong>.');
+
+        html += '<div class="card stack-sm">' +
+          '<div class="row-between">' +
+            '<h3 class="section-title">➕ Chọn tiêu chí & Kèm minh chứng</h3>' +
+            '<button type="button" class="btn btn-soft btn-xs" id="drlFormResetBtn">Làm mới ô</button>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div>' +
+              '<label class="label">1. Chọn Mục lớn</label>' +
+              '<select id="drlFormSec" class="select">' +
+                DRL_SECTIONS.map(function (s) {
+                  var sc = sum.secTotals[s.id] || 0;
+                  return '<option value="' + s.id + '"' + (s.id === drlFormDraft.secId ? ' selected' : '') + '>' + esc(s.title) + ' (' + fmtNum(sc, 1) + '/' + s.max + 'đ)</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label class="label">2. Chọn Tiểu mục</label>' +
+              '<select id="drlFormSub" class="select">' +
+                curSecObj.subs.map(function (sb) {
+                  var raw = sum.subTotals[sb.id] || 0;
+                  var info = sb.isDeduct ? ('hiện ' + fmtNum(raw, 1) + 'đ') : (fmtNum(Math.min(sb.max, Math.max(0, raw)), 1) + '/' + sb.max + 'đ');
+                  return '<option value="' + esc(sb.id) + '"' + (sb.id === drlFormDraft.subId ? ' selected' : '') + '>' + esc(sb.title) + ' (' + info + ')</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+          '<div id="drlFormSubHint" class="card-soft muted" style="font-size:12px;padding:8px 10px;">' + subHintHtml + '</div>' +
+          '<div>' +
+            '<label class="label">3. Chọn hoạt động / Tiêu chí</label>' +
+            '<select id="drlFormCrit" class="select">' +
+              renderDrlCritOptionsHtml(activeSem, drlFormDraft.subId, drlFormDraft.critId) +
+            '</select>' +
+          '</div>' +
+          '<div id="drlFormCritPreview">' + renderDrlCritPreviewHtml(activeSem, curCrit) + '</div>' +
+          '<div>' +
+            '<label class="label">📎 Link minh chứng Google Drive / Ảnh (tùy chọn)</label>' +
+            '<input id="drlAddProof" class="input" type="url" placeholder="https://drive.google.com/... (chưa có thì để trống)" value="' + esc(drlFormDraft.proofUrl || '') + '" />' +
+          '</div>' +
+          '<div>' +
+            '<label class="label">Ghi chú (tùy chọn)</label>' +
+            '<input id="drlAddNote" class="input" type="text" placeholder="Chưa kịp up Drive có thể ghi chú tạm tại đây..." value="' + esc(drlFormDraft.note || '') + '" />' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-block" id="drlAddSubmitBtn">✓ Lưu hoạt động vào ' + esc(activeSem.name) + '</button>' +
+        '</div>';
+      } else if (drlSubTab === 'proofs') {
+        var proofItems = list.filter(function (x) { return !x.isDefault && Number(x.points) > 0; });
+        var haveItems = proofItems.filter(function (x) { return !!(x.proofUrl && x.proofUrl.trim()); });
+        var missItems = proofItems.filter(function (x) { return !(x.proofUrl && x.proofUrl.trim()); });
+        var shownProofs = drlProofFilter === 'done' ? haveItems : (drlProofFilter === 'missing' ? missItems : proofItems);
+
         html += '<div class="card stack-sm">' +
           '<div class="row-between wrap">' +
-            '<h3 class="section-title">📎 Kho Minh Chứng (' + sum.proofHave + '/' + sum.proofNeed + ')</h3>' +
-            '<button type="button" class="btn btn-brand-soft btn-xs" id="drlCopyProofsBtn">📋 Copy DS</button>' +
+            '<div>' +
+              '<h3 class="section-title">📎 Kho minh chứng (' + esc(activeSem.name) + ')</h3>' +
+              '<div class="muted">Đã có link: <strong>' + haveItems.length + '/' + proofItems.length + '</strong> hoạt động cần minh chứng</div>' +
+            '</div>' +
+            (proofItems.length ? '<button type="button" class="btn btn-brand-soft btn-xs" id="drlCopyProofsBtn">📋 Copy DS gửi lớp trưởng</button>' : '') +
           '</div>' +
-          '<div class="seg-control">' +
-            '<button type="button" class="seg-btn' + (drlProofFilter === 'all' ? ' active' : '') + '" data-proof-filter="all">Tất cả (' + actItems.length + ')</button>' +
-            '<button type="button" class="seg-btn' + (drlProofFilter === 'has' ? ' active' : '') + '" data-proof-filter="has">Đã có link</button>' +
-            '<button type="button" class="seg-btn' + (drlProofFilter === 'missing' ? ' active' : '') + '" data-proof-filter="missing">Thiếu link</button>' +
+          '<div class="row wrap" style="gap:6px;">' +
+            '<button type="button" class="pill-item' + (drlProofFilter === 'all' ? ' active' : '') + '" data-proof-filter="all">Tất cả (' + proofItems.length + ')</button>' +
+            '<button type="button" class="pill-item' + (drlProofFilter === 'missing' ? ' active' : '') + '" data-proof-filter="missing">Thiếu link (' + missItems.length + ')</button>' +
+            '<button type="button" class="pill-item' + (drlProofFilter === 'done' ? ' active' : '') + '" data-proof-filter="done">Đã có link (' + haveItems.length + ')</button>' +
           '</div>';
-        if (!filtered.length) {
-          html += '<div class="card-soft muted" style="text-align:center;padding:16px;">Không có mục nào trong bộ lọc này.</div>';
+
+        if (!shownProofs.length) {
+          html += '<div class="card-soft muted" style="text-align:center;padding:16px;">' +
+            (proofItems.length ? 'Không có mục nào trong bộ lọc này.' : 'Chưa có hoạt động cộng điểm ngoài 37đ có sẵn cần minh chứng.') +
+          '</div>';
         } else {
-          filtered.forEach(function (it) {
+          shownProofs.forEach(function (it) {
+            var hasUrl = !!(it.proofUrl && it.proofUrl.trim());
             html += '<div class="drl-item">' +
-              '<div class="row-between"><strong style="font-size:13.5px;">' + esc(it.title) + '</strong><span class="badge badge-emerald">+' + fmtNum(it.points, 1) + 'đ</span></div>' +
-              (it.note ? '<div class="muted">' + esc(it.note) + '</div>' : '') +
-              '<div class="row wrap" style="gap:6px;">' +
-                (it.proofUrl
-                  ? '<a href="' + esc(it.proofUrl) + '" target="_blank" rel="noopener" class="btn btn-emerald-soft btn-xs">🔗 Mở Drive</a>'
-                  : '<span class="badge badge-amber">Chưa gắn link</span>') +
-                '<button type="button" class="btn btn-soft btn-xs" data-drl-proof="' + esc(it.id) + '">' + (it.proofUrl ? 'Sửa link' : '+ Gắn link Drive') + '</button>' +
+              '<div class="row-between" style="align-items:flex-start;">' +
+                '<div style="flex:1;">' +
+                  '<div style="font-weight:700;font-size:13.5px;">' + esc(it.title) + '</div>' +
+                  '<div class="muted" style="font-size:11.5px;">Tiểu mục ' + esc(it.subId) + (it.note ? (' • ' + esc(it.note)) : '') + '</div>' +
+                '</div>' +
+                '<span class="badge badge-emerald">+' + fmtNum(it.points, 1) + 'đ</span>' +
+              '</div>' +
+              '<div class="row-between wrap" style="gap:6px;">' +
+                (hasUrl
+                  ? '<a href="' + esc(it.proofUrl) + '" target="_blank" rel="noopener" class="btn btn-emerald-soft btn-xs">🔗 Mở link minh chứng</a>'
+                  : '<span class="badge badge-amber">Chưa gắn link Drive</span>') +
+                '<div class="row" style="gap:5px;">' +
+                  '<button type="button" class="btn btn-brand-soft btn-xs" data-drl-proof="' + esc(it.id) + '">' + (hasUrl ? 'Đổi link' : '+ Gắn link Drive') + '</button>' +
+                  '<button type="button" class="btn btn-soft btn-xs" data-drl-edit="' + esc(it.id) + '">Sửa</button>' +
+                '</div>' +
               '</div>' +
             '</div>';
           });
@@ -2459,59 +2744,116 @@
       return html;
     }
 
-    /* ================= RENDER TAB 4: HỌC TẬP ================= */
-    var FORMULAS = {
-      '10-30-60': { label: '10% - 30% - 60%', weights: [10, 30, 60], names: ['Chuyên cần (10%)', 'Giữa kỳ (30%)', 'Cuối kỳ (60%)'] },
-      '30-70': { label: '30% - 70%', weights: [30, 70], names: ['Quá trình (30%)', 'Cuối kỳ (70%)'] },
-      '50-50': { label: '50% - 50%', weights: [50, 50], names: ['Quá trình (50%)', 'Cuối kỳ (50%)'] },
-      '40-60': { label: '40% - 60%', weights: [40, 60], names: ['Quá trình (40%)', 'Cuối kỳ (60%)'] },
-      '10-20-70': { label: '10% - 20% - 70%', weights: [10, 20, 70], names: ['Chuyên cần (10%)', 'Giữa kỳ (20%)', 'Cuối kỳ (70%)'] }
+    /* ================= RENDER TAB 4: HỌC TẬP (TÍNH ĐIỂM % & GPA HỆ 4) ================= */
+    var PCT_FORMULAS = {
+      '10-30-60': {
+        label: '10% - 30% - 60%',
+        cols: [
+          { key: 'a', id: 'pctInpA', label: 'Chuyên cần (10%)', w: 0.10 },
+          { key: 'b', id: 'pctInpB', label: 'Giữa kỳ (30%)', w: 0.30 },
+          { key: 'c', id: 'pctInpC', label: 'Cuối kỳ (60%)', w: 0.60 }
+        ]
+      },
+      '30-70': {
+        label: '30% - 70%',
+        cols: [
+          { key: 'a', id: 'pctInpA', label: 'Quá trình (30%)', w: 0.30 },
+          { key: 'c', id: 'pctInpC', label: 'Cuối kỳ (70%)', w: 0.70 }
+        ]
+      },
+      '50-50': {
+        label: '50% - 50%',
+        cols: [
+          { key: 'a', id: 'pctInpA', label: 'Giữa kỳ (50%)', w: 0.50 },
+          { key: 'c', id: 'pctInpC', label: 'Cuối kỳ (50%)', w: 0.50 }
+        ]
+      },
+      '40-60': {
+        label: '40% - 60%',
+        cols: [
+          { key: 'a', id: 'pctInpA', label: 'Quá trình (40%)', w: 0.40 },
+          { key: 'c', id: 'pctInpC', label: 'Cuối kỳ (60%)', w: 0.60 }
+        ]
+      },
+      '10-20-70': {
+        label: '10% - 20% - 70%',
+        cols: [
+          { key: 'a', id: 'pctInpA', label: 'Chuyên cần (10%)', w: 0.10 },
+          { key: 'b', id: 'pctInpB', label: 'Giữa kỳ (20%)', w: 0.20 },
+          { key: 'c', id: 'pctInpC', label: 'Cuối kỳ (70%)', w: 0.70 }
+        ]
+      }
     };
 
     function updatePctResultBoxOnly() {
       var box = document.getElementById('pctResultBox');
       if (!box) return;
-      var fObj = FORMULAS[pctFormula] || FORMULAS['10-30-60'];
-      var ws = fObj.weights;
-      var v1 = parseDec(pctVals.a), v2 = parseDec(pctVals.b), v3 = parseDec(pctVals.c);
-      var helperHtml = '<div class="card-soft muted" style="text-align:center;">Nhập đủ các cột điểm để tính kết quả, hoặc để trống cột <strong>Cuối kỳ</strong> để xem cần thi bao nhiêu điểm đạt A/B/C/D.</div>';
+      var cfg = PCT_FORMULAS[pctFormula] || PCT_FORMULAS['10-30-60'];
+      var preCols = cfg.cols.filter(function (c) { return c.key !== 'c'; });
+      var finalCol = cfg.cols.filter(function (c) { return c.key === 'c'; })[0];
 
-      var renderNeeded = function (base, ckW) {
-        var targets = [
-          { lbl: 'Đạt A (≥8.45)', t: 8.45, col: 'var(--emerald)' },
-          { lbl: 'Đạt B (≥6.95)', t: 6.95, col: 'var(--brand)' },
-          { lbl: 'Đạt C (≥5.45)', t: 5.45, col: 'var(--amber)' },
-          { lbl: 'Đạt D (≥3.95)', t: 3.95, col: 'var(--red)' }
-        ];
-        return '<div class="card-soft stack-sm">' +
-          '<div style="font-weight:700;font-size:13px;color:var(--brand);">🎯 Điểm Cuối kỳ (' + ckW + '%) tối thiểu cần đạt:</div>' +
-          '<div class="grid-2">' +
-            targets.map(function (x) {
-              var need = (x.t - base) / (ckW / 100);
-              var txt = need <= 0 ? 'Đã đạt ✓' : (need > 10 ? 'Không thể (>10)' : need.toFixed(2));
-              return '<div class="stat-box"><div class="stat-val" style="font-size:16px;color:' + x.col + ';">' + txt + '</div><div class="stat-lbl">' + x.lbl + '</div></div>';
-            }).join('') +
-          '</div></div>';
-      };
+      var hasInvalid = false;
+      var preAllFilled = true;
+      var preSum = 0;
 
-      var renderFinal = function (total) {
-        var cv = score10To4(total);
-        return '<div class="card-soft"><div class="grid-3">' +
-          '<div class="stat-box"><div class="stat-val">' + total.toFixed(2) + '</div><div class="stat-lbl">Thang 10</div></div>' +
-          '<div class="stat-box"><div class="stat-val" style="color:var(--emerald);">' + cv.letter + '</div><div class="stat-lbl">Điểm chữ</div></div>' +
-          '<div class="stat-box"><div class="stat-val">' + cv.gpa.toFixed(1) + '</div><div class="stat-lbl">Thang 4</div></div>' +
-        '</div></div>';
-      };
+      preCols.forEach(function (c) {
+        var raw = String(pctVals[c.key] || '').trim();
+        if (!raw) { preAllFilled = false; return; }
+        var n = parseDec(raw);
+        if (isNaN(n) || n < 0 || n > 10) hasInvalid = true;
+        else preSum += n * c.w;
+      });
 
-      if (ws.length === 2) {
-        if (isNaN(v1)) { box.innerHTML = helperHtml; return; }
-        if (isNaN(v2)) { box.innerHTML = renderNeeded(v1 * ws[0] / 100, ws[1]); return; }
-        box.innerHTML = renderFinal(v1 * ws[0] / 100 + v2 * ws[1] / 100);
-      } else {
-        if (isNaN(v1) || isNaN(v2)) { box.innerHTML = helperHtml; return; }
-        if (isNaN(v3)) { box.innerHTML = renderNeeded(v1 * ws[0] / 100 + v2 * ws[1] / 100, ws[2]); return; }
-        box.innerHTML = renderFinal(v1 * ws[0] / 100 + v2 * ws[1] / 100 + v3 * ws[2] / 100);
+      var finalRaw = String(pctVals.c || '').trim();
+      var finalVal = finalRaw ? parseDec(finalRaw) : NaN;
+      if (finalRaw && (isNaN(finalVal) || finalVal < 0 || finalVal > 10)) hasInvalid = true;
+
+      if (hasInvalid) {
+        box.innerHTML = '<div style="color:var(--red);font-weight:700;font-size:13px;">Điểm không hợp lệ! Vui lòng nhập số từ 0 đến 10 (VD: 8,5 hoặc 8.5).</div>';
+        return;
       }
+
+      if (preAllFilled && finalRaw) {
+        var total = Math.round((preSum + finalVal * finalCol.w) * 100) / 100;
+        var conv = score10To4(total);
+        var cls = conv.letter === 'A' ? 'badge-emerald' : (conv.letter === 'B' ? 'badge-brand' : (conv.letter === 'C' ? 'badge-amber' : (conv.letter === 'D' ? 'badge-neutral' : 'badge-red')));
+        box.innerHTML = '<div class="row-between wrap" style="gap:8px;">' +
+          '<div>' +
+            '<div class="muted" style="font-size:12px;">Điểm tổng kết học phần</div>' +
+            '<div style="font-size:26px;font-weight:800;color:var(--brand);line-height:1.15;">' + total.toFixed(2) + ' <span style="font-size:13.5px;color:var(--muted);font-weight:600;">/ 10</span></div>' +
+          '</div>' +
+          '<div class="row" style="gap:6px;">' +
+            '<span class="badge ' + cls + '" style="font-size:14px;padding:6px 12px;">Điểm chữ: ' + conv.letter + '</span>' +
+            '<span class="badge badge-neutral" style="font-size:13px;padding:6px 10px;">Hệ 4: ' + conv.gpa.toFixed(1) + '</span>' +
+          '</div>' +
+        '</div>';
+        return;
+      }
+
+      if (preAllFilled && !finalRaw) {
+        var targets = [
+          { lt: 'A', min: 8.45, cls: 'badge-emerald' },
+          { lt: 'B', min: 6.95, cls: 'badge-brand' },
+          { lt: 'C', min: 5.45, cls: 'badge-amber' },
+          { lt: 'D', min: 3.95, cls: 'badge-neutral' }
+        ];
+        box.innerHTML = '<div class="stack-sm">' +
+          '<div style="font-weight:700;font-size:12.5px;color:var(--text);">🎯 Điểm <strong>Cuối kỳ (' + Math.round(finalCol.w * 100) + '%)</strong> tối thiểu cần thi để đạt:</div>' +
+          '<div class="grid-2" style="gap:6px;">' +
+            targets.map(function (t) {
+              var req = (t.min - preSum) / finalCol.w;
+              var txt = req <= 0 ? 'Đã đạt ✓' : (req > 10 ? 'Không thể (>10)' : (Math.ceil(req * 100) / 100).toFixed(2) + ' đ');
+              return '<div class="row-between" style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 10px;">' +
+                '<span class="badge ' + t.cls + '">Đạt ' + t.lt + '</span>' +
+                '<strong style="font-size:13px;color:' + (req > 10 ? 'var(--red)' : (req <= 0 ? 'var(--emerald)' : 'var(--text)')) + ';">' + txt + '</strong>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = '<div class="muted" style="font-size:12.5px;line-height:1.5;">Nhập đủ các cột điểm để tính kết quả (hỗ trợ cả <strong>8,5</strong> và <strong>8.5</strong>), hoặc để trống cột <strong>Cuối kỳ</strong> để xem cần thi bao nhiêu điểm đạt A/B/C/D.</div>';
     }
 
     function renderAcademicTab() {
@@ -2524,59 +2866,61 @@
       '</div>';
 
       if (academicSubTab === 'pct') {
-        var fObj = FORMULAS[pctFormula] || FORMULAS['10-30-60'];
-        var ws = fObj.weights;
-        html += '<div class="card stack">' +
-          '<div class="row-between">' +
+        var cfg = PCT_FORMULAS[pctFormula] || PCT_FORMULAS['10-30-60'];
+        var gridCls = cfg.cols.length === 3 ? 'grid-3' : 'grid-2';
+
+        html += '<div class="card stack-sm">' +
+          '<div class="row-between wrap">' +
             '<h3 class="section-title">Chọn tỷ lệ điểm học phần</h3>' +
             '<span class="badge badge-brand">Thang điểm chuẩn</span>' +
           '</div>' +
-          '<div class="row wrap" style="gap:7px;">' +
-            Object.keys(FORMULAS).map(function (f) {
-              return '<button type="button" class="pill-item' + (f === pctFormula ? ' active' : '') + '" data-pct-formula="' + f + '">' + esc(FORMULAS[f].label) + '</button>';
+          '<div class="row wrap" style="gap:6px;">' +
+            Object.keys(PCT_FORMULAS).map(function (k) {
+              return '<button type="button" class="pill-item' + (pctFormula === k ? ' active' : '') + '" data-pct-formula="' + k + '">' + esc(PCT_FORMULAS[k].label) + '</button>';
             }).join('') +
           '</div>' +
-          '<div class="' + (ws.length === 2 ? 'grid-2' : 'grid-3') + '">' +
-            '<div><label class="label">' + esc(fObj.names[0]) + '</label><input id="pctInpA" class="input" type="text" inputmode="decimal" placeholder="VD: 8,5" value="' + esc(pctVals.a) + '" /></div>' +
-            '<div><label class="label">' + esc(fObj.names[1]) + '</label><input id="pctInpB" class="input" type="text" inputmode="decimal" placeholder="VD: 8,0" value="' + esc(pctVals.b) + '" /></div>' +
-            (ws.length === 3 ? '<div><label class="label">' + esc(fObj.names[2]) + '</label><input id="pctInpC" class="input" type="text" inputmode="decimal" placeholder="0 - 10" value="' + esc(pctVals.c) + '" /></div>' : '') +
+          '<div class="' + gridCls + '" style="margin-top:4px;">' +
+            cfg.cols.map(function (c) {
+              return '<div>' +
+                '<label class="label">' + esc(c.label) + '</label>' +
+                '<input id="' + c.id + '" class="input" type="text" inputmode="decimal" placeholder="0 - 10" value="' + esc(pctVals[c.key] || '') + '" />' +
+              '</div>';
+            }).join('') +
           '</div>' +
-          '<div id="pctResultBox"></div>' +
-          '<div class="row-between">' +
+          '<div id="pctResultBox" class="card-soft"></div>' +
+          '<div class="row-between" style="margin-top:4px;">' +
             '<strong style="font-size:13.5px;">Bảng quy đổi điểm chữ</strong>' +
             '<button type="button" class="btn btn-soft btn-xs" id="pctClearBtn">Xóa ô nhập</button>' +
           '</div>' +
           '<div class="table-wrap"><table class="data-table">' +
-            '<thead><tr><th>THANG 10</th><th>ĐIỂM CHỮ</th><th>THANG 4</th></tr></thead>' +
+            '<thead><tr><th style="text-align:center;">THANG 10</th><th style="text-align:center;">ĐIỂM CHỮ</th><th style="text-align:center;">THANG 4</th></tr></thead>' +
             '<tbody>' +
-              '<tr><td>8.45 – 10</td><td><strong>A</strong></td><td>4.0</td></tr>' +
-              '<tr><td>6.95 – 8.44</td><td><strong>B</strong></td><td>3.0</td></tr>' +
-              '<tr><td>5.45 – 6.94</td><td><strong>C</strong></td><td>2.0</td></tr>' +
-              '<tr><td>3.95 – 5.44</td><td><strong>D</strong></td><td>1.0</td></tr>' +
-              '<tr><td>0 – 3.94</td><td><strong>F</strong></td><td>0.0</td></tr>' +
+              '<tr><td style="text-align:center;">8.45 – 10</td><td style="text-align:center;"><strong>A</strong></td><td style="text-align:center;">4.0</td></tr>' +
+              '<tr><td style="text-align:center;">6.95 – 8.44</td><td style="text-align:center;"><strong>B</strong></td><td style="text-align:center;">3.0</td></tr>' +
+              '<tr><td style="text-align:center;">5.45 – 6.94</td><td style="text-align:center;"><strong>C</strong></td><td style="text-align:center;">2.0</td></tr>' +
+              '<tr><td style="text-align:center;">3.95 – 5.44</td><td style="text-align:center;"><strong>D</strong></td><td style="text-align:center;">1.0</td></tr>' +
+              '<tr><td style="text-align:center;">0 – 3.94</td><td style="text-align:center;"><strong>F</strong></td><td style="text-align:center;">0.0</td></tr>' +
             '</tbody>' +
           '</table></div>' +
         '</div>';
       } else {
-        var cumGpa = computeCumulativeGpa();
-        var actTermGpa = computeSemesterGpa(activeSem);
         var sems = state.semesters || [];
+        var cum = computeCumulativeGpa();
+        var actTermGpa = computeSemesterGpa(activeSem);
 
-        html += '<div class="hero-card">' +
+        html += '<div class="hero-card stack-sm">' +
           '<div class="row-between">' +
             '<span style="font-size:12px;font-weight:700;opacity:0.88;">TỔNG GPA TÍCH LŨY TOÀN KHÓA</span>' +
-            '<span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">' + esc(cumGpa.rank.label) + '</span>' +
+            '<span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">' + esc(cum.rank.label) + '</span>' +
           '</div>' +
-          '<div style="display:flex;align-items:baseline;gap:6px;margin-top:8px;">' +
-            '<span class="hero-score">' + cumGpa.gpa.toFixed(2) + '</span>' +
-            '<span style="font-size:16px;opacity:0.88;">/ 4.00</span>' +
+          '<div style="display:flex;align-items:baseline;gap:6px;">' +
+            '<span class="hero-score">' + cum.gpa.toFixed(2) + '</span>' +
+            '<span style="font-size:15px;opacity:0.85;">/ 4.00</span>' +
           '</div>' +
-          '<div style="font-size:12.5px;opacity:0.92;margin-top:8px;">Tổng tín chỉ toàn khóa: <strong>' + fmtNum(cumGpa.totalCr, 1) + ' TC</strong>' +
-            (cumGpa.ungradedCount ? (' • ' + cumGpa.ungradedCount + ' môn chờ điểm') : '') +
-          '</div>' +
-          '<div style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.2);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-            '<span>Kỳ đang chọn: <strong>' + esc(activeSem.name) + '</strong></span>' +
-            '<span style="font-weight:800;">GPA kỳ: ' + actTermGpa.gpa4.toFixed(2) + ' (' + fmtNum(actTermGpa.credits, 1) + ' TC' + (actTermGpa.hasCourses ? (' • ' + esc(actTermGpa.rank.label)) : '') + ')</span>' +
+          '<div style="font-size:12.5px;opacity:0.92;">Tổng tín chỉ toàn khóa: <strong>' + fmtNum(cum.totalCr, 1) + ' TC</strong>' + (cum.ungradedCount ? (' • ' + cum.ungradedCount + ' môn chờ điểm') : '') + '</div>' +
+          '<div style="border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;margin-top:2px;" class="row-between wrap">' +
+            '<span style="font-size:12px;opacity:0.92;">Kỳ đang chọn: <strong>' + esc(activeSem.name) + '</strong></span>' +
+            '<span style="font-size:12.5px;font-weight:700;">GPA kỳ: ' + actTermGpa.gpa4.toFixed(2) + ' (' + fmtNum(actTermGpa.credits, 1) + ' TC)</span>' +
           '</div>' +
         '</div>';
 
@@ -2602,7 +2946,8 @@
               '<div class="row wrap" style="gap:5px;">' +
                 '<button type="button" class="btn btn-emerald-soft btn-xs" data-gpa-sync-sem="' + esc(sem.id) + '">🔄 Đồng bộ lịch học</button>' +
                 '<button type="button" class="btn btn-brand-soft btn-xs" data-gpa-add-crs="' + esc(sem.id) + '">+ Thêm học phần</button>' +
-                (sems.length > 1 ? '<button type="button" class="btn btn-red-soft btn-xs" data-gpa-del-sem="' + esc(sem.id) + '">Xóa</button>' : '') +
+                ((sem.gpaCourses && sem.gpaCourses.length) ? '<button type="button" class="btn btn-red-soft btn-xs" data-gpa-clear-crs="' + esc(sem.id) + '">🗑️ Xóa DS môn</button>' : '') +
+                (sems.length > 1 ? '<button type="button" class="btn btn-red-soft btn-xs" data-gpa-del-sem="' + esc(sem.id) + '">Xóa kỳ</button>' : '') +
               '</div>' +
             '</div>';
 
@@ -2635,6 +2980,7 @@
                     '<option value="F"' + (lt === 'F' ? ' selected' : '') + '>F (0.0)</option>' +
                   '</select>' +
                   '<button type="button" class="btn btn-soft btn-xs" data-gpa-edit-crs="' + esc(sem.id) + '|' + esc(c.id) + '">✏️ Sửa</button>' +
+                  '<button type="button" class="btn btn-red-soft btn-xs" data-gpa-del-crs="' + esc(sem.id) + '|' + esc(c.id) + '" title="Xóa học phần" aria-label="Xóa học phần">🗑️</button>' +
                 '</div>' +
               '</div>';
             });
@@ -3894,18 +4240,19 @@
       var drlQuick23 = document.getElementById('drlQuick23Btn');
       if (drlQuick23) drlQuick23.onclick = function () {
         openModal({
-          title: '🎓 Chấm nhanh điểm học tập (Mục 2.3)',
+          title: '🎓 Chấm nhanh điểm học tập (Mục 2.3.1)',
           bodyHtml: '<div class="stack-sm">' +
-            '<button type="button" class="btn btn-brand-soft btn-block" data-q23="5|Khá">Loại Khá (+5đ)</button>' +
-            '<button type="button" class="btn btn-brand-soft btn-block" data-q23="8|Giỏi">Loại Giỏi (+8đ)</button>' +
-            '<button type="button" class="btn btn-emerald-soft btn-block" data-q23="10|Xuất sắc">Loại Xuất sắc (+10đ)</button>' +
+            '<button type="button" class="btn btn-brand-soft btn-block" data-q23="5|Khá (2,50 – dưới 3,20)">Loại Khá (+5đ)</button>' +
+            '<button type="button" class="btn btn-brand-soft btn-block" data-q23="8|Giỏi (3,20 – dưới 3,60)">Loại Giỏi (+8đ)</button>' +
+            '<button type="button" class="btn btn-emerald-soft btn-block" data-q23="10|Xuất sắc (3,60 – 4,00)">Loại Xuất sắc (+10đ)</button>' +
           '</div>',
           onOpen: function () {
             document.querySelectorAll('[data-q23]').forEach(function (b) {
               b.onclick = function () {
                 var p = this.getAttribute('data-q23').split('|');
-                activeSem.drlItems.push({ id: makeId('drl'), subId: '2.3', title: 'Kết quả học tập đạt loại ' + p[1], points: Number(p[0]), isDefault: false, note: '', proofUrl: '' });
-                saveState(); closeModal(); render(); showToast('Đã thêm điểm Mục 2.3!', 'success');
+                activeSem.drlItems = activeSem.drlItems.filter(function (x) { return !(x.subId === '2.3' && /^2\.3\.1\b/.test(x.title)); });
+                activeSem.drlItems.push({ id: makeId('drl'), subId: '2.3', title: '2.3.1 Kết quả học tập học kỳ xếp loại ' + p[1], points: Number(p[0]), isDefault: false, note: '', proofUrl: '' });
+                saveState(); closeModal(); render(); showToast('Đã cập nhật điểm Mục 2.3.1!', 'success');
               };
             });
           }
@@ -3922,17 +4269,67 @@
           bodyHtml: '<div class="table-wrap"><table class="data-table"><thead><tr><th>Học kỳ</th><th>Điểm</th><th>Xếp loại</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         });
       };
+      var drlFormSec = document.getElementById('drlFormSec');
+      if (drlFormSec) drlFormSec.onchange = function () {
+        drlFormDraft.secId = this.value;
+        var secObj = DRL_SECTIONS.filter(function (s) { return s.id === drlFormDraft.secId; })[0];
+        if (secObj && secObj.subs.length) {
+          drlFormDraft.subId = secObj.subs[0].id;
+          var firstCrit = getCriteriaBySub(drlFormDraft.subId)[0];
+          drlFormDraft.critId = firstCrit ? firstCrit.id : '';
+        }
+        render();
+      };
+      var drlFormSub = document.getElementById('drlFormSub');
+      if (drlFormSub) drlFormSub.onchange = function () {
+        drlFormDraft.subId = this.value;
+        var firstCrit = getCriteriaBySub(this.value)[0];
+        drlFormDraft.critId = firstCrit ? firstCrit.id : '';
+        updateDrlSubSelectAndHint();
+      };
+      var drlFormCrit = document.getElementById('drlFormCrit');
+      if (drlFormCrit) drlFormCrit.onchange = function () {
+        drlFormDraft.critId = this.value;
+        var critPrev = document.getElementById('drlFormCritPreview');
+        if (critPrev) critPrev.innerHTML = renderDrlCritPreviewHtml(activeSem, getSelectedCriterion(drlFormDraft.subId, this.value));
+      };
+      var drlProofInp = document.getElementById('drlAddProof');
+      if (drlProofInp) drlProofInp.oninput = function () { drlFormDraft.proofUrl = this.value; };
+      var drlNoteInp = document.getElementById('drlAddNote');
+      if (drlNoteInp) drlNoteInp.oninput = function () { drlFormDraft.note = this.value; };
+      var drlFormReset = document.getElementById('drlFormResetBtn');
+      if (drlFormReset) drlFormReset.onclick = function () {
+        drlFormDraft.proofUrl = '';
+        drlFormDraft.note = '';
+        render();
+      };
       var drlAddSubmit = document.getElementById('drlAddSubmitBtn');
       if (drlAddSubmit) drlAddSubmit.onclick = function () {
-        var subId = document.getElementById('drlAddSub').value;
-        var title = (document.getElementById('drlAddTitle').value || '').trim();
-        var pts = parseDec(document.getElementById('drlAddPts').value);
+        var critSel = document.getElementById('drlFormCrit');
+        var crit = getSelectedCriterion(drlFormDraft.subId, critSel ? critSel.value : drlFormDraft.critId);
+        if (!crit) { showToast('Hãy chọn một tiêu chí hợp lệ!', 'error'); return; }
         var proof = (document.getElementById('drlAddProof').value || '').trim();
         var note = (document.getElementById('drlAddNote').value || '').trim();
-        if (!title) { showToast('Hãy nhập tên hoạt động!', 'error'); return; }
-        if (isNaN(pts)) { showToast('Hãy nhập số điểm hợp lệ!', 'error'); return; }
-        activeSem.drlItems.push({ id: makeId('drl'), subId: subId, title: title, points: pts, isDefault: false, proofUrl: proof, note: note });
-        saveState(); drlSubTab = 'overview'; render(); showToast('Đã lưu hoạt động ĐRL!', 'success');
+        if (crit.replaceGroup === '2.3.1') {
+          activeSem.drlItems = activeSem.drlItems.filter(function (x) { return !(x.subId === '2.3' && /^2\.3\.1\b/.test(x.title)); });
+        } else if (crit.replaceGroup === '5.1.1') {
+          activeSem.drlItems = activeSem.drlItems.filter(function (x) { return !(x.subId === '5.1' && /^5\.1\.1\b/.test(x.title)); });
+        }
+        activeSem.drlItems.push({
+          id: makeId('drl'),
+          subId: crit.subId,
+          title: crit.title,
+          points: crit.points,
+          isDefault: false,
+          proofUrl: proof,
+          note: note
+        });
+        drlFormDraft.proofUrl = '';
+        drlFormDraft.note = '';
+        saveState();
+        var nextSum = calcDrlSummary(activeSem);
+        render();
+        showToast((crit.points > 0 ? '+' : '−') + Math.abs(crit.points) + 'đ • Tổng ĐRL ' + activeSem.name + ': ' + fmtNum(nextSum.total, 1) + 'đ', 'success');
       };
       var drlCopyProofs = document.getElementById('drlCopyProofsBtn');
       if (drlCopyProofs) drlCopyProofs.onclick = function () {
@@ -4057,12 +4454,33 @@
       };
       var clrSch = document.getElementById('clearScheduleBtn');
       if (clrSch) clrSch.onclick = function () {
+        var syncedCount = (activeSem.gpaCourses || []).filter(function (c) { return !!c.fromSchedule; }).length;
         openModal({
           title: 'Xác nhận xóa lịch học',
-          bodyHtml: 'Bạn có chắc muốn xóa toàn bộ lịch học của kỳ <strong>' + esc(activeSem.name) + '</strong>?',
+          bodyHtml:
+            '<div class="stack-sm">' +
+              '<div>Bạn có chắc muốn xóa toàn bộ lịch học của kỳ <strong>' + esc(activeSem.name) + '</strong>?</div>' +
+              (syncedCount > 0
+                ? '<label class="row card-soft" style="padding:9px 10px;cursor:pointer;font-size:12.5px;font-weight:600;">' +
+                    '<input type="checkbox" id="mClearSchSyncGpa" checked style="width:17px;height:17px;accent-color:var(--red);" />' +
+                    '<span>Đồng thời xóa luôn <strong>' + syncedCount + ' học phần</strong> đã đồng bộ từ lịch học trong GPA kỳ này</span>' +
+                  '</label>'
+                : '') +
+            '</div>',
           confirmText: 'Xóa hết',
           confirmCls: 'btn-red-soft',
-          onConfirm: function () { activeSem.scheduleItems = []; saveState(); closeModal(); render(); showToast('Đã xóa lịch học kỳ này!', 'success'); }
+          onConfirm: function () {
+            activeSem.scheduleItems = [];
+            var syncChk = document.getElementById('mClearSchSyncGpa');
+            var removedGpa = 0;
+            if (syncChk && syncChk.checked) {
+              var beforeLen = (activeSem.gpaCourses || []).length;
+              activeSem.gpaCourses = (activeSem.gpaCourses || []).filter(function (c) { return !c.fromSchedule; });
+              removedGpa = beforeLen - activeSem.gpaCourses.length;
+            }
+            saveState(); closeModal(); render();
+            showToast('Đã xóa lịch học' + (removedGpa ? (' và ' + removedGpa + ' môn đồng bộ GPA') : '') + '!', 'success');
+          }
         });
       };
       var expJson = document.getElementById('exportJsonBtn');
@@ -4292,13 +4710,17 @@
         el = e.target.closest('[data-drl-sec]');
         if (el) { var sid = el.getAttribute('data-drl-sec'); drlOpenSections[sid] = !drlOpenSections[sid]; render(); return; }
 
-        el = e.target.closest('[data-drl-sug]');
+        el = e.target.closest('[data-drl-add-filter]');
         if (el) {
-          var sg = DRL_SUGGESTIONS[Number(el.getAttribute('data-drl-sug'))];
-          if (sg) {
-            var sSel = document.getElementById('drlAddSub'), tInp = document.getElementById('drlAddTitle'), pInp = document.getElementById('drlAddPts');
-            if (sSel) sSel.value = sg.subId; if (tInp) tInp.value = sg.title; if (pInp) pInp.value = String(sg.points);
+          var nextSecId = el.getAttribute('data-drl-add-filter');
+          drlFormDraft.secId = nextSecId;
+          var fSec = DRL_SECTIONS.filter(function (s) { return s.id === nextSecId; })[0];
+          if (fSec && fSec.subs.length) {
+            drlFormDraft.subId = fSec.subs[0].id;
+            var fCrit = getCriteriaBySub(drlFormDraft.subId)[0];
+            drlFormDraft.critId = fCrit ? fCrit.id : '';
           }
+          render();
           return;
         }
 
@@ -4335,6 +4757,52 @@
 
         el = e.target.closest('[data-gpa-edit-crs]');
         if (el) { var ep = el.getAttribute('data-gpa-edit-crs').split('|'); openGpaCourseModal(ep[0], ep[1]); return; }
+
+        el = e.target.closest('[data-gpa-del-crs]');
+        if (el) {
+          var dp = el.getAttribute('data-gpa-del-crs').split('|');
+          var dSem = state.semesters.filter(function (s) { return s.id === dp[0]; })[0];
+          if (!dSem) return;
+          var targetCrs = (dSem.gpaCourses || []).filter(function (c) { return c.id === dp[1]; })[0];
+          dSem.gpaCourses = (dSem.gpaCourses || []).filter(function (c) { return c.id !== dp[1]; });
+          saveState(); render();
+          showToast('Đã xóa học phần' + (targetCrs && targetCrs.name ? (' ' + targetCrs.name) : '') + '!', 'success');
+          return;
+        }
+
+        el = e.target.closest('[data-gpa-clear-crs]');
+        if (el) {
+          var cSem = state.semesters.filter(function (s) { return s.id === el.getAttribute('data-gpa-clear-crs'); })[0];
+          if (!cSem || !cSem.gpaCourses || !cSem.gpaCourses.length) return;
+          var syncedCnt = cSem.gpaCourses.filter(function (c) { return !!c.fromSchedule; }).length;
+          var totalCnt = cSem.gpaCourses.length;
+          openModal({
+            title: '🗑️ Xóa học phần — ' + cSem.name,
+            bodyHtml:
+              '<div class="stack-sm">' +
+                '<div class="muted">Chọn cách xóa học phần trong kỳ <strong>' + esc(cSem.name) + '</strong>:</div>' +
+                (syncedCnt > 0
+                  ? '<button type="button" class="btn btn-amber-soft btn-block" id="mClearOnlySyncedBtn">🔗 Chỉ xóa ' + syncedCnt + ' môn đồng bộ từ Lịch học</button>'
+                  : '') +
+                '<button type="button" class="btn btn-red-soft btn-block" id="mClearAllGpaCrsBtn">🗑️ Xóa toàn bộ ' + totalCnt + ' học phần kỳ này</button>' +
+              '</div>',
+            onOpen: function () {
+              var btnSynced = document.getElementById('mClearOnlySyncedBtn');
+              if (btnSynced) btnSynced.onclick = function () {
+                cSem.gpaCourses = cSem.gpaCourses.filter(function (c) { return !c.fromSchedule; });
+                saveState(); closeModal(); render();
+                showToast('Đã xóa ' + syncedCnt + ' môn đồng bộ từ lịch học!', 'success');
+              };
+              var btnAll = document.getElementById('mClearAllGpaCrsBtn');
+              if (btnAll) btnAll.onclick = function () {
+                cSem.gpaCourses = [];
+                saveState(); closeModal(); render();
+                showToast('Đã xóa toàn bộ học phần của ' + cSem.name + '!', 'success');
+              };
+            }
+          });
+          return;
+        }
 
         el = e.target.closest('[data-gpa-rename-sem]');
         if (el) {
